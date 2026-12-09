@@ -1,0 +1,3598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StitchCraft Studio — Cross-Stitch Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #5c4d47;
+      --ink-soft: #8c7b74;
+      --paper: #fffdf9;
+      --cream: #faf4ea;
+      --desk: #f4ece0;
+      --desk-dot: #dfd3c3;
+      --sage: #d5e8d8;
+      --sage-deep: #bfd9c3;
+      --coral: #f4c6ba;
+      --coral-deep: #eba998;
+      --honey: #f8e7b8;
+      --honey-deep: #f2d996;
+      --sky: #cfe4ef;
+      --lavender: #e4dcf0;
+      --rose: #f3d4d8;
+      --border-color: #9b8a82;
+      --border-soft-color: #d5c7bc;
+      --border: 1.5px solid var(--border-color);
+      --border-soft: 1.5px solid var(--border-soft-color);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --radius-pill: 999px;
+      --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+      --font-hand: 'Patrick Hand', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* STYLE THEME 2: PIXEL RETRO (FLAT) */
+    body[data-theme="pixel"] {
+      --border: 2px solid var(--ink);
+      --border-soft: 2px solid var(--border-soft-color);
+      --radius: 2px;
+      --radius-sm: 2px;
+      --radius-pill: 2px;
+      --font-display: 'Silkscreen', 'JetBrains Mono', monospace;
+      --font-hand: 'JetBrains Mono', monospace;
+    }
+
+    /* STYLE THEME 3: GAME UI (FLAT) */
+    body[data-theme="game"] {
+      --border: 2.5px solid var(--ink);
+      --border-soft: 2px solid var(--border-soft-color);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --font-display: 'Fredoka', system-ui, sans-serif;
+      --font-hand: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* COLOR THEMES (PALETTES) */
+    body[data-palette="matcha"] {
+      --ink: #3f5244;
+      --ink-soft: #6f8574;
+      --paper: #fbfdfb;
+      --cream: #eef6ef;
+      --desk: #e2efe4;
+      --desk-dot: #c3dac6;
+      --sage: #cbe5cf;
+      --sage-deep: #b3d8b9;
+      --coral: #f3cfc4;
+      --coral-deep: #e8b8aa;
+      --honey: #f5ebc1;
+      --honey-deep: #ebd99c;
+      --sky: #cfe6ea;
+      --lavender: #dde1f0;
+      --rose: #f2d5da;
+      --border-color: #6f8574;
+      --border-soft-color: #bfd4c3;
+    }
+
+    body[data-palette="berry"] {
+      --ink: #5e444c;
+      --ink-soft: #8f6f79;
+      --paper: #fffbfc;
+      --cream: #fcf0f3;
+      --desk: #f8e4ea;
+      --desk-dot: #e3c2cc;
+      --sage: #d8eadc;
+      --sage-deep: #c1dec7;
+      --coral: #f7c2cc;
+      --coral-deep: #eeabb8;
+      --honey: #fae8c3;
+      --honey-deep: #f3d9a4;
+      --sky: #d5e5f4;
+      --lavender: #eadcf5;
+      --rose: #f7ccd6;
+      --border-color: #9e7b86;
+      --border-soft-color: #e2c5ce;
+    }
+
+    body[data-palette="sky"] {
+      --ink: #3e4e5e;
+      --ink-soft: #6d8194;
+      --paper: #fbfdff;
+      --cream: #eef5fb;
+      --desk: #e1eef8;
+      --desk-dot: #c1d8eb;
+      --sage: #cde8de;
+      --sage-deep: #b5dccd;
+      --coral: #f5cbbd;
+      --coral-deep: #eab3a1;
+      --honey: #f8eac0;
+      --honey-deep: #f1db9a;
+      --sky: #c4e2f7;
+      --lavender: #dadcf5;
+      --rose: #f4d2da;
+      --border-color: #6d8194;
+      --border-soft-color: #bdd3e6;
+    }
+
+    body[data-palette="lavender"] {
+      --ink: #4b435c;
+      --ink-soft: #7b7091;
+      --paper: #fdfcff;
+      --cream: #f4f0fa;
+      --desk: #ebe4f6;
+      --desk-dot: #cfc3e6;
+      --sage: #d5eadc;
+      --sage-deep: #bedec9;
+      --coral: #f4c7cc;
+      --coral-deep: #eaafb6;
+      --honey: #f7e8c1;
+      --honey-deep: #f0da9d;
+      --sky: #cfe4f5;
+      --lavender: #dfd2f5;
+      --rose: #f3d1e0;
+      --border-color: #7b7091;
+      --border-soft-color: #cdc2e3;
+    }
+
+    body[data-palette="dusk"] {
+      --ink: #eae3dc;
+      --ink-soft: #b5aba3;
+      --paper: #322d36;
+      --cream: #29242d;
+      --desk: #201c24;
+      --desk-dot: #3a3342;
+      --sage: #3c5446;
+      --sage-deep: #4b6b58;
+      --coral: #784b47;
+      --coral-deep: #8f5b56;
+      --honey: #6e5e3a;
+      --honey-deep: #857247;
+      --sky: #3d5669;
+      --lavender: #504566;
+      --rose: #6e4551;
+      --border-color: #6e6378;
+      --border-soft-color: #494152;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--desk);
+      background-image: radial-gradient(var(--desk-dot) 1.3px, transparent 1.3px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 15px;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    body[data-theme="pixel"] {
+      background-image:
+        linear-gradient(to right, rgba(100, 100, 130, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 100, 130, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      font-size: 13px;
+    }
+
+    h1, h2, h3, h4, button, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Flat Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.08s ease;
+      user-select: none;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-xs {
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      min-height: 28px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary { background: var(--coral); }
+    .btn-primary:hover:not(:disabled) { background: var(--coral-deep); }
+    .btn-sage { background: var(--sage); }
+    .btn-sage:hover:not(:disabled) { background: var(--sage-deep); }
+    .btn-honey { background: var(--honey); }
+    .btn-honey:hover:not(:disabled) { background: var(--honey-deep); }
+    .btn-sky { background: var(--sky); }
+    .btn-lavender { background: var(--lavender); }
+    .btn-rose { background: var(--rose); }
+
+    .btn.active {
+      background: var(--honey);
+    }
+
+    select.doodle-select,
+    input[type="text"].doodle-input,
+    input[type="number"].doodle-input,
+    textarea.doodle-textarea {
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 0.8rem;
+      padding: 5px 9px;
+      min-height: 32px;
+      outline: none;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: var(--coral);
+      border: var(--border);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: var(--coral);
+      border: var(--border);
+      cursor: pointer;
+    }
+
+    /* Flat Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--cream);
+      border-bottom: var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--honey);
+      border: var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.1;
+    }
+
+    .stage-switcher {
+      display: inline-flex;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .stage-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .stage-pill-btn.active {
+      background: var(--sage);
+      color: var(--ink);
+      border: var(--border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background: var(--sage);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Mobile View Switcher */
+    .mobile-tabs {
+      display: none;
+      margin: 10px 12px 0;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mobile-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      padding: 8px 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .mobile-tab.active {
+      background: var(--honey);
+      color: var(--ink);
+      border: var(--border);
+    }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stitch-stage-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body[data-stage="stitch"] .workspace,
+    body[data-stage="stitch"] .mobile-tabs {
+      display: none !important;
+    }
+
+    body[data-stage="stitch"] .stitch-stage-shell {
+      display: flex;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed var(--ink-soft);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--cream);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--cream);
+      border: var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Canvas Stages */
+    .canvas-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      border: var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .canvas-stage.drag-over {
+      background: var(--sage);
+      border-style: dashed;
+    }
+
+    .sketch-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #f3ede4 25%, transparent 25%),
+        linear-gradient(-45deg, #f3ede4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3ede4 75%),
+        linear-gradient(-45deg, transparent 75%, #f3ede4 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      touch-action: none;
+    }
+
+    #sketchCanvas, #guideCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #guideCanvas { pointer-events: none; }
+
+    .stage-badges {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Preview Canvas + Resize Handles */
+    .preview-resize-shell {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .preview-frame {
+      position: relative;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: #fcfaf5;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #previewCanvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    .resize-handle {
+      position: absolute;
+      background: var(--coral);
+      border: var(--border);
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .resize-handle-right {
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      cursor: ew-resize;
+    }
+
+    .resize-handle-bottom {
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 16px;
+      border-radius: var(--radius-pill);
+      cursor: ns-resize;
+    }
+
+    .resize-handle-corner {
+      right: -13px;
+      bottom: -13px;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background: var(--honey);
+      cursor: nwse-resize;
+    }
+
+    /* Subcards */
+    .subcard {
+      background: var(--cream);
+      border: var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    details.subcard > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      user-select: none;
+    }
+
+    details.subcard > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .subcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subcard-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .layers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .layer-item.active {
+      background: var(--honey);
+    }
+
+    .layer-name {
+      flex: 1;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Color & DMC Swatches */
+    .color-match-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .color-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      min-width: 0;
+    }
+
+    .swatch-preview {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      flex-shrink: 0;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
+      gap: 5px;
+    }
+
+    .dmc-swatch {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      cursor: pointer;
+    }
+
+    .dmc-swatch.active {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 1px;
+      transform: scale(1.06);
+    }
+
+    /* Thread Legend Chips */
+    .legend-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .legend-chip-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .legend-chip-wrap.excluded {
+      opacity: 0.5;
+      background: var(--cream);
+    }
+
+    .legend-chip-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 9px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .legend-chip-wrap.excluded .legend-chip-main {
+      text-decoration: line-through;
+    }
+
+    .legend-chip-x {
+      border: none;
+      border-left: var(--border);
+      background: var(--rose);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .legend-chip-wrap.excluded .legend-chip-x {
+      background: var(--sage);
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* Stitch Stage Specific */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage-deep);
+      transition: width 0.2s ease;
+    }
+
+    .stitch-scroll-stage {
+      background: var(--cream);
+      border: var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow: auto;
+      max-height: 62vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #stitchStageCanvas {
+      display: block;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: #fcfaf5;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .highlight-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--honey);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    /* Switch Thread Modal */
+    .switch-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 7px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .switch-swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .switch-swatch-btn:hover {
+      background: var(--honey);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(32, 28, 36, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed var(--ink-soft);
+    }
+
+    .real-size-stage {
+      background: var(--cream);
+      border: var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow: auto;
+      max-height: 44vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 150;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      min-height: 28px;
+    }
+
+    .checkbox-pill input {
+      accent-color: var(--ink);
+      width: 14px;
+      height: 14px;
+      margin: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      .mobile-tabs {
+        display: flex;
+      }
+      .workspace[data-mobile-view="sketch"] #previewPanel {
+        display: none;
+      }
+      .workspace[data-mobile-view="preview"] #sketchPanel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding: 8px 10px;
+      }
+      .color-match-row, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        font-size: 0.78rem;
+        padding: 6px 9px;
+      }
+      .panel {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body data-stage="design" data-theme="cozy" data-palette="oat">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🧵</div>
+      <div class="brand-title">StitchCraft</div>
+      <span class="save-pill" id="saveStatus">● Saved</span>
+    </div>
+
+    <div class="stage-switcher" role="tablist" aria-label="App Stage">
+      <button class="stage-pill-btn active" id="stageDesignBtn" type="button">🎨 Design</button>
+      <button class="stage-pill-btn" id="stageStitchBtn" type="button">🪡 Stitch</button>
+    </div>
+
+    <div class="header-actions">
+      <select class="doodle-select" id="themeSelect" aria-label="UI Style Theme">
+        <option value="cozy">☁️ Cozy UI</option>
+        <option value="pixel">👾 Pixel UI</option>
+        <option value="game">🎮 Game UI</option>
+      </select>
+      <select class="doodle-select" id="paletteSelect" aria-label="Color Theme">
+        <option value="oat">🥐 Warm Oat</option>
+        <option value="matcha">🍵 Matcha Mint</option>
+        <option value="berry">🍓 Berry Milk</option>
+        <option value="sky">☁️ Sky Cloud</option>
+        <option value="lavender">🪻 Lavender</option>
+        <option value="dusk">🌙 Cozy Dusk</option>
+      </select>
+      <select class="doodle-select" id="templateSelect" aria-label="Cozy Templates">
+        <option value="">✨ Templates...</option>
+        <option value="heart">❤️ Heart</option>
+        <option value="cottage">🏡 Cottage</option>
+        <option value="cat">🐱 Cat</option>
+        <option value="botanical">🌿 Leaf</option>
+        <option value="sunset">🌅 Sunset</option>
+      </select>
+      <button class="btn btn-sage btn-sm" id="uploadPhotoHeaderBtn" type="button">📷 Photo</button>
+      <button class="btn btn-sky btn-sm" id="openRealSizeBtn" type="button">📏 1:1</button>
+      <button class="btn btn-lavender btn-sm" id="openDataModalBtn" type="button">⇄ Data</button>
+      <button class="btn btn-primary btn-sm" id="exportPngBtn" type="button">⬇ Export</button>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Mobile View Switcher">
+    <button class="mobile-tab active" data-view="sketch" type="button">✏️ Sketch</button>
+    <button class="mobile-tab" data-view="preview" type="button">🪡 Preview</button>
+    <button class="mobile-tab" data-view="split" type="button">◫ Both</button>
+  </nav>
+
+  <!-- STAGE 1: DESIGN STAGE -->
+  <main class="workspace" id="workspace" data-mobile-view="sketch">
+    <!-- COLUMN 1: SKETCH & PHOTO STUDIO -->
+    <section class="panel" id="sketchPanel">
+      <div class="panel-header">
+        <div class="panel-title">🎨 Sketch Canvas</div>
+        <div class="tool-group">
+          <button class="btn btn-xs" id="undoBtn" type="button">↶ Undo</button>
+          <button class="btn btn-xs" id="redoBtn" type="button">↷ Redo</button>
+          <button class="btn btn-xs btn-rose" id="clearLayerBtn" type="button">🗑 Clear</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="tool-group" id="sketchToolGroup">
+          <button class="btn btn-sm active" data-tool="brush" type="button">✏️ Brush</button>
+          <button class="btn btn-sm" data-tool="fill" type="button">🪣 Fill</button>
+          <button class="btn btn-sm" data-tool="line" type="button">╱ Line</button>
+          <button class="btn btn-sm" data-tool="rect" type="button">▢ Box</button>
+          <button class="btn btn-sm" data-tool="eraser" type="button">🧽 Erase</button>
+          <button class="btn btn-sm" data-tool="eyedropper" type="button">💧 Pick</button>
+        </div>
+        <div class="tool-group" style="min-width:130px; flex:1; max-width:200px;">
+          <span style="font-size:0.8rem; font-weight:700;">Size</span>
+          <input type="range" id="brushSizeInput" min="2" max="64" value="14" />
+          <span class="mono" id="brushSizeLabel" style="font-size:0.75rem;">14px</span>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="sketchDropZone">
+        <div class="sketch-frame">
+          <canvas id="sketchCanvas" width="480" height="480"></canvas>
+          <canvas id="guideCanvas" width="480" height="480"></canvas>
+        </div>
+        <div class="stage-badges">
+          <span class="pill-tag" id="activeLayerBadge">● Layer: Base</span>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="toggleGuideCheck" />
+            Grid Guide
+          </label>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <div class="color-match-row">
+          <div class="color-box">
+            <input type="color" id="colorPickerInput" value="#d94f4f" style="width:32px; height:32px; border:var(--border); border-radius:var(--radius-sm); padding:0; cursor:pointer; background:none;" />
+            <div style="min-width:0;">
+              <div style="font-size:0.7rem; color:var(--ink-soft); font-weight:700;">SKETCH COLOR</div>
+              <div class="mono" id="currentHexLabel" style="font-size:0.8rem; font-weight:700;">#D94F4F</div>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="swatch-preview" id="nearestThreadSwatch" style="background:#c72434;"></div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.7rem; color:var(--ink-soft); font-weight:700;">NEAREST DMC</div>
+              <div id="nearestThreadName" style="font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">DMC 321 Christmas Red</div>
+            </div>
+            <button class="btn btn-xs btn-honey" id="useNearestThreadBtn" type="button">Use</button>
+          </div>
+        </div>
+        <div class="swatch-grid" id="dmcSwatchGrid"></div>
+      </div>
+
+      <details class="subcard" open>
+        <summary>
+          <span>📚 Layers <span class="pill-tag" id="layerCountBadge">1 layer</span></span>
+          <span style="font-size:0.76rem; color:var(--ink-soft);">Tap to toggle ▾</span>
+        </summary>
+        <div class="tool-group">
+          <button class="btn btn-xs btn-sage" id="addPhotoLayerBtn" type="button">+ Photo</button>
+          <button class="btn btn-xs btn-honey" id="addPaintLayerBtn" type="button">+ Paint</button>
+          <button class="btn btn-xs" id="mergeDownBtn" type="button">⬇ Merge</button>
+        </div>
+        <div class="layers-list" id="layersList"></div>
+      </details>
+    </section>
+
+    <!-- COLUMN 2: REAL-TIME CROSS-STITCH PREVIEW & DIRECT EDITOR -->
+    <section class="panel" id="previewPanel">
+      <div class="panel-header">
+        <div class="panel-title">🪡 Cross-Stitch Preview</div>
+        <div class="tool-group">
+          <button class="btn btn-xs active" data-render-mode="stitch" type="button">✕ Stitch</button>
+          <button class="btn btn-xs" data-render-mode="pixel" type="button">▣ Pixel</button>
+          <button class="btn btn-xs" data-render-mode="symbol" type="button">♯ Chart</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="tool-group" id="stitchEditorGroup">
+          <button class="btn btn-xs" data-stitch-tool="paint" type="button">🪡 Paint</button>
+          <button class="btn btn-xs" data-stitch-tool="erase" type="button">⌫ Erase</button>
+          <button class="btn btn-xs" data-stitch-tool="unlock" type="button">🔓 Unlock</button>
+          <button class="btn btn-xs" data-stitch-tool="pick" type="button">💧 Pick</button>
+        </div>
+        <div class="tool-group">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="snapDmcCheck" checked />
+            DMC
+          </label>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="showGridCheck" checked />
+            Grid
+          </label>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="showPinsCheck" checked />
+            🔒 <span id="lockedCountBadge">0</span>
+          </label>
+          <button class="btn btn-xs btn-rose" id="unlockAllBtn" type="button">Reset Pins</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <div class="preview-resize-shell" id="previewResizeShell">
+          <div class="preview-frame">
+            <canvas id="previewCanvas" width="448" height="448"></canvas>
+          </div>
+          <div class="resize-handle resize-handle-right" id="resizeRight" title="Drag to resize width">⋮</div>
+          <div class="resize-handle resize-handle-bottom" id="resizeBottom" title="Drag to resize height">⋯</div>
+          <div class="resize-handle resize-handle-corner" id="resizeCorner" title="Drag to resize both">⤡</div>
+        </div>
+        <div class="stage-badges" style="margin-top:16px;">
+          <span class="pill-tag" id="previewStatusPill">● Live sync</span>
+          <span class="pill-tag mono" id="stitchDimBadge">32 × 32</span>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <div class="subcard-head">
+          <div class="subcard-title">
+            🧵 Pattern Threads
+            <span class="pill-tag" id="threadCountBadge">0</span>
+            <span class="pill-tag mono" id="totalStitchesBadge">0 st</span>
+          </div>
+          <div class="tool-group">
+            <button class="btn btn-xs" id="top3Btn" type="button">Top 3</button>
+            <button class="btn btn-xs" id="top6Btn" type="button">Top 6</button>
+            <button class="btn btn-xs btn-sage" id="useAllThreadsBtn" type="button">All</button>
+            <button class="btn btn-xs btn-honey" id="forceActiveThreadBtn" type="button">+ Brush</button>
+            <button class="btn btn-xs btn-rose" id="resetSwapsBtn" type="button" style="display:none;">↺ Reset Swaps</button>
+          </div>
+        </div>
+        <div style="font-size:0.78rem; color:var(--ink-soft);">
+          Tap a thread to <strong>switch its color</strong>, or tap <strong>×</strong> to exclude it.
+        </div>
+        <div class="legend-grid" id="threadLegendGrid"></div>
+      </div>
+
+      <details class="subcard" open>
+        <summary>
+          <span>📐 Canvas Size <span class="pill-tag mono" id="sizeSummaryTag">32×32</span></span>
+          <span style="font-size:0.76rem; color:var(--ink-soft);">Tap to toggle ▾</span>
+        </summary>
+        <div class="tool-group">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="lockRatioCheck" checked />
+            Lock Ratio
+          </label>
+          <button class="btn btn-xs preset-size-btn" data-w="16" data-h="16" type="button">16×16</button>
+          <button class="btn btn-xs preset-size-btn active" data-w="32" data-h="32" type="button">32×32</button>
+          <button class="btn btn-xs preset-size-btn" data-w="48" data-h="48" type="button">48×48</button>
+          <button class="btn btn-xs preset-size-btn" data-w="64" data-h="48" type="button">64×48</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; margin-bottom:4px;">
+              <span>Width</span>
+              <span class="mono" id="gridWidthLabel">32 stitches</span>
+            </div>
+            <input type="range" id="gridWidthInput" min="8" max="96" value="32" />
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; margin-bottom:4px;">
+              <span>Length</span>
+              <span class="mono" id="gridHeightLabel">32 stitches</span>
+            </div>
+            <input type="range" id="gridHeightInput" min="8" max="96" value="32" />
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- STAGE 2: STITCH STAGE -->
+  <section class="stitch-stage-shell" id="stitchStageView">
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          🪡 Stitch Stage
+          <span class="pill-tag mono" id="trimmedSizeBadge">Canvas Size: 0 × 0 blocks</span>
+        </div>
+        <div class="tool-group">
+          <button class="btn btn-xs" id="backToDesignBtn" type="button">← Back to Design</button>
+          <button class="btn btn-xs btn-rose" id="resetStitchProgressBtn" type="button">↺ Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <div class="subcard-head">
+          <span class="subcard-title">📊 Stitching Progress</span>
+          <span class="pill-tag mono" id="stitchProgressText">0 / 0 blocks done (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="stitchProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="highlight-banner">
+        <div>
+          <div class="font-display" style="font-weight:700; font-size:0.92rem;" id="highlightDimText">
+            Drag or tap blocks to highlight (e.g. 4 × 1 block)
+          </div>
+          <div style="font-size:0.78rem; color:var(--ink);" id="highlightDetailText">
+            Select a row, column, or box of blocks, then tap Mark Done.
+          </div>
+        </div>
+        <div class="tool-group">
+          <button class="btn btn-sm btn-sage" id="markDoneBtn" type="button" disabled>✓ Mark Done</button>
+          <button class="btn btn-sm" id="unmarkDoneBtn" type="button" disabled>↺ Unmark</button>
+          <button class="btn btn-sm btn-rose" id="clearHighlightBtn" type="button" disabled>✕ Clear</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="tool-group">
+          <button class="btn btn-xs active" id="selectModeBoxBtn" type="button">⬚ Drag Box</button>
+          <button class="btn btn-xs" id="selectModeTapBtn" type="button">👆 Tap Cells</button>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="stitchStageSymbolsCheck" />
+            Symbols
+          </label>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="stitchStageHideDoneCheck" />
+            Hide Done
+          </label>
+        </div>
+        <div class="tool-group" style="min-width:140px; flex:1; max-width:220px;">
+          <span style="font-size:0.8rem; font-weight:700;">Zoom</span>
+          <input type="range" id="stitchZoomInput" min="12" max="42" value="22" />
+          <span class="mono" id="stitchZoomLabel" style="font-size:0.75rem;">22px</span>
+        </div>
+      </div>
+
+      <div class="stitch-scroll-stage">
+        <canvas id="stitchStageCanvas"></canvas>
+      </div>
+
+      <div class="subcard">
+        <div class="subcard-head">
+          <div class="subcard-title">🧵 Thread Checklist (Tap to highlight remaining)</div>
+        </div>
+        <div class="legend-grid" id="stitchStageThreadList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWITCH THREAD COLOR MODAL -->
+  <div class="modal-backdrop" id="switchThreadModal" role="dialog" aria-modal="true" aria-labelledby="switchThreadTitle">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="switchThreadTitle" style="margin:0; font-size:1.05rem;">🎨 Switch Thread Color</h2>
+          <div id="switchThreadSubtitle" style="font-size:0.8rem; color:var(--ink-soft);">Pick a new DMC thread to replace the selected color</div>
+        </div>
+        <button class="btn btn-sm btn-rose" id="closeSwitchModalBtn" type="button">✕ Close</button>
+      </div>
+      <div class="switch-swatch-grid" id="switchSwatchGrid"></div>
+    </div>
+  </div>
+
+  <!-- REAL-SIZE 1:1 MODAL -->
+  <div class="modal-backdrop" id="realSizeModal" role="dialog" aria-modal="true" aria-labelledby="realSizeTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="realSizeTitle" style="margin:0; font-size:1.1rem;">📏 Real-Size 1:1 Preview</h2>
+          <div style="font-size:0.8rem; color:var(--ink-soft);" id="detectedScreenInfo">
+            Auto-detected screen resolution
+          </div>
+        </div>
+        <button class="btn btn-sm btn-rose" id="closeRealSizeBtn" type="button">✕ Close</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <div class="subcard-title">📱 1. Device &amp; Screen Size</div>
+          <div class="tool-group">
+            <button class="btn btn-xs active" id="deviceTypeMobileBtn" type="button">📱 Mobile</button>
+            <button class="btn btn-xs" id="deviceTypeMonitorBtn" type="button">🖥 Monitor</button>
+          </div>
+          <select class="doodle-select" id="devicePresetSelect"></select>
+          <div class="grid-2" style="gap:8px;">
+            <div>
+              <label style="font-size:0.74rem; font-weight:700;">Diagonal (in)</label>
+              <input type="number" step="0.1" min="4" max="65" id="screenDiagInput" class="doodle-input" style="width:100%;" value="6.2" />
+            </div>
+            <div>
+              <label style="font-size:0.74rem; font-weight:700;">Auto Density (PPI)</label>
+              <input type="text" id="computedPpiReadout" class="doodle-input mono" style="width:100%; background:var(--cream);" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-title">🪡 2. Fabric Count (TC)</div>
+          <div class="tool-group">
+            <button class="btn btn-xs tc-btn" data-tc="11" type="button">11ct</button>
+            <button class="btn btn-xs tc-btn active" data-tc="14" type="button">14ct</button>
+            <button class="btn btn-xs tc-btn" data-tc="16" type="button">16ct</button>
+            <button class="btn btn-xs tc-btn" data-tc="18" type="button">18ct</button>
+            <button class="btn btn-xs tc-btn" data-tc="7" type="button">7ct</button>
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div>
+              <label style="font-size:0.74rem; font-weight:700;">Thread Count</label>
+              <input type="number" step="1" min="4" max="32" id="fabricTcInput" class="doodle-input mono" style="width:100%;" value="14" />
+            </div>
+            <div>
+              <label style="font-size:0.74rem; font-weight:700;">Stitch (mm)</label>
+              <input type="number" step="0.05" min="0.8" max="6.5" id="stitchMmInput" class="doodle-input mono" style="width:100%;" value="1.81" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <span class="pill-tag mono" id="realPhysicalSizeBadge">Physical Size: 5.8 × 5.8 cm</span>
+        <span class="pill-tag mono" id="realCellPxBadge">1 stitch = 14.2 CSS px</span>
+      </div>
+
+      <div class="real-size-stage">
+        <canvas id="realSizeCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRACT / RELOAD JSON MODAL -->
+  <div class="modal-backdrop" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-head">
+        <h2 id="dataModalTitle" style="margin:0; font-size:1.1rem;">⇄ Save &amp; Reload Data</h2>
+        <button class="btn btn-sm btn-rose" id="closeDataModalBtn" type="button">✕ Close</button>
+      </div>
+      <div class="tool-group">
+        <button class="btn btn-sm btn-sage" id="downloadJsonBtn" type="button">⬇ Download .json</button>
+        <button class="btn btn-sm btn-honey" id="uploadJsonBtn" type="button">📂 Upload .json</button>
+        <button class="btn btn-sm btn-sky" id="copyJsonBtn" type="button">📋 Copy</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+      </div>
+      <textarea id="jsonTextarea" class="doodle-textarea mono" rows="9" style="width:100%; font-size:0.74rem;" placeholder="Your exported project JSON appears here..."></textarea>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" id="reloadJsonBtn" type="button">↻ Reload From JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'stitchcraft_studio_state_v1';
+      const SKETCH_SIZE = 480;
+
+      const DMC_THREADS = [
+        { code: 'B5200', name: 'Snow White', hex: '#FFFFFF', symbol: '○' },
+        { code: 'ECRU', name: 'Ecru Cream', hex: '#F5EFE0', symbol: '·' },
+        { code: '310', name: 'Black', hex: '#1B1B1B', symbol: '■' },
+        { code: '317', name: 'Pewter Gray', hex: '#6E7376', symbol: '▣' },
+        { code: '415', name: 'Pearl Gray', hex: '#D0D3D4', symbol: '□' },
+        { code: '666', name: 'Bright Red', hex: '#E31D3B', symbol: '♥' },
+        { code: '321', name: 'Christmas Red', hex: '#C72434', symbol: '♦' },
+        { code: '815', name: 'Garnet', hex: '#8A1C2D', symbol: '♣' },
+        { code: '947', name: 'Burnt Orange', hex: '#FF5A24', symbol: '▲' },
+        { code: '741', name: 'Medium Tangerine', hex: '#FF8C1A', symbol: '△' },
+        { code: '742', name: 'Light Tangerine', hex: '#FFB338', symbol: '▽' },
+        { code: '444', name: 'Dark Lemon', hex: '#FFD60A', symbol: '★' },
+        { code: '445', name: 'Light Lemon', hex: '#FFF275', symbol: '☆' },
+        { code: '704', name: 'Bright Chartreuse', hex: '#9EE02C', symbol: '✦' },
+        { code: '702', name: 'Kelly Green', hex: '#39A949', symbol: '♠' },
+        { code: '699', name: 'Green', hex: '#146B33', symbol: '✚' },
+        { code: '991', name: 'Dark Aquamarine', hex: '#137C6D', symbol: '✖' },
+        { code: '3846', name: 'Light Bright Turquoise', hex: '#28C4D8', symbol: '◈' },
+        { code: '3843', name: 'Electric Blue', hex: '#1B8CD8', symbol: '●' },
+        { code: '797', name: 'Royal Blue', hex: '#1D499B', symbol: '◉' },
+        { code: '3756', name: 'Baby Blue', hex: '#B8DCF2', symbol: '◇' },
+        { code: '553', name: 'Violet', hex: '#85469D', symbol: '▼' },
+        { code: '550', name: 'Very Dark Violet', hex: '#4B1F66', symbol: '❖' },
+        { code: '602', name: 'Medium Cranberry', hex: '#D8417E', symbol: '✿' },
+        { code: '3716', name: 'Very Light Dusty Rose', hex: '#F9B8C8', symbol: '❀' },
+        { code: '3770', name: 'Very Light Tawny', hex: '#FCE2CC', symbol: '◌' },
+        { code: '436', name: 'Tan', hex: '#C98A55', symbol: '▤' },
+        { code: '434', name: 'Light Brown', hex: '#945B32', symbol: '▥' },
+        { code: '801', name: 'Coffee Brown', hex: '#633A1E', symbol: '▦' },
+        { code: '3371', name: 'Black Brown', hex: '#362116', symbol: '▩' },
+        { code: '995', name: 'Dark Electric Blue', hex: '#1174B8', symbol: '◐' },
+        { code: '907', name: 'Light Parrot Green', hex: '#A5D63F', symbol: '◑' },
+        { code: '606', name: 'Bright Orange-Red', hex: '#F33A1A', symbol: '◒' },
+        { code: '3820', name: 'Dark Straw', hex: '#DFAC40', symbol: '◓' },
+        { code: '3031', name: 'Very Dark Mocha', hex: '#49392B', symbol: '⬢' },
+        { code: '3750', name: 'Very Dark Antique Blue', hex: '#34536A', symbol: '⬡' }
+      ];
+
+      const DEVICE_PRESETS = {
+        mobile: [
+          { label: 'Samsung Galaxy S25 (6.2")', diag: 6.2 },
+          { label: 'Samsung Galaxy S25+ (6.7")', diag: 6.7 },
+          { label: 'Samsung Galaxy S25 Ultra (6.9")', diag: 6.9 },
+          { label: 'iPhone 16 / 15 (6.1")', diag: 6.1 },
+          { label: 'iPhone 16 Pro Max (6.9")', diag: 6.9 },
+          { label: 'iPad / Tablet (11.0")', diag: 11.0 }
+        ],
+        monitor: [
+          { label: 'Laptop Screen (14.0")', diag: 14.0 },
+          { label: 'Laptop Screen (16.0")', diag: 16.0 },
+          { label: 'Desktop Monitor (24.0")', diag: 24.0 },
+          { label: 'Desktop Monitor (27.0")', diag: 27.0 },
+          { label: 'Ultrawide Monitor (34.0")', diag: 34.0 }
+        ]
+      };
+
+      const state = {
+        theme: 'cozy', // 'cozy' | 'pixel' | 'game'
+        palette: 'oat', // 'oat' | 'matcha' | 'berry' | 'sky' | 'lavender' | 'dusk'
+        stage: 'design',
+        tool: 'brush',
+        brushSize: 14,
+        color: '#d94f4f',
+        showGuide: false,
+        renderMode: 'stitch',
+        snapDmc: true,
+        showGrid: true,
+        showPins: true,
+        stitchTool: null,
+        gridW: 32,
+        gridH: 32,
+        lockRatio: true,
+        layers: [],
+        activeLayerId: null,
+        undoStack: [],
+        redoStack: [],
+        allowedThreadCodes: null,
+        threadOverrides: {},
+        lastDetectedCodes: [],
+        lockedCells: {},
+        lastLegend: [],
+        lastCells: [],
+        doneCells: {},
+        highlightedCells: {},
+        stitchSelectMode: 'box',
+        stitchStageSymbols: false,
+        stitchStageHideDone: false,
+        stitchZoom: 22,
+        trimmedBounds: { minX: 0, minY: 0, maxX: 0, maxY: 0, w: 0, h: 0 },
+        deviceType: 'mobile',
+        screenDiag: 6.2,
+        fabricTc: 14
+      };
+
+      let switchTargetCode = null;
+      let isStitchStageSelecting = false;
+      let stitchSelectStart = null;
+      let stitchTapToggleTarget = true;
+
+      const sketchCanvas = document.getElementById('sketchCanvas');
+      const sketchCtx = sketchCanvas.getContext('2d', { willReadFrequently: true });
+      const guideCanvas = document.getElementById('guideCanvas');
+      const guideCtx = guideCanvas.getContext('2d');
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d');
+      const realSizeCanvas = document.getElementById('realSizeCanvas');
+      const realSizeCtx = realSizeCanvas.getContext('2d');
+      const stitchStageCanvas = document.getElementById('stitchStageCanvas');
+      const stitchStageCtx = stitchStageCanvas.getContext('2d');
+
+      const offscreenComp = document.createElement('canvas');
+      offscreenComp.width = SKETCH_SIZE;
+      offscreenComp.height = SKETCH_SIZE;
+      const compCtx = offscreenComp.getContext('2d', { willReadFrequently: true });
+
+      const sampleCanvas = document.createElement('canvas');
+      const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+
+      let saveTimer = null;
+      let isDrawing = false;
+      let drawStart = null;
+      let layerSnapshotBeforeDraw = null;
+      let isStitchPainting = false;
+
+      function uid() {
+        return 'lyr_' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const n = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+
+      function rgbToHex(r, g, b) {
+        return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+      }
+
+      function colorDistSq(r1, g1, b1, r2, g2, b2) {
+        const dr = r1 - r2;
+        const dg = g1 - g2;
+        const db = b1 - b2;
+        return 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+      }
+
+      function findNearestDmc(r, g, b, restrictSet) {
+        const pool = restrictSet && restrictSet.size > 0
+          ? DMC_THREADS.filter(t => restrictSet.has(t.code))
+          : DMC_THREADS;
+        let best = pool[0];
+        let bestDist = Infinity;
+        for (const t of pool) {
+          const rgb = hexToRgb(t.hex);
+          const d = colorDistSq(r, g, b, rgb.r, rgb.g, rgb.b);
+          if (d < bestDist) {
+            bestDist = d;
+            best = t;
+          }
+        }
+        return best;
+      }
+
+      function resolveThreadOverride(thread) {
+        let cur = thread;
+        const seen = new Set();
+        while (cur && state.threadOverrides[cur.code] && !seen.has(cur.code)) {
+          seen.add(cur.code);
+          const next = DMC_THREADS.find(d => d.code === state.threadOverrides[cur.code]);
+          if (!next) break;
+          cur = next;
+        }
+        return cur;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function markSavedSoon() {
+        const pill = document.getElementById('saveStatus');
+        pill.textContent = '● Saving';
+        pill.style.background = 'var(--honey)';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          saveToLocalStorage();
+          pill.textContent = '● Saved';
+          pill.style.background = 'var(--sage)';
+        }, 350);
+      }
+
+      function setTheme(theme) {
+        const valid = ['cozy', 'pixel', 'game'].includes(theme) ? theme : 'cozy';
+        state.theme = valid;
+        document.body.dataset.theme = valid;
+        document.getElementById('themeSelect').value = valid;
+        markSavedSoon();
+      }
+
+      function setPalette(palette) {
+        const valid = ['oat', 'matcha', 'berry', 'sky', 'lavender', 'dusk'].includes(palette) ? palette : 'oat';
+        state.palette = valid;
+        document.body.dataset.palette = valid;
+        document.getElementById('paletteSelect').value = valid;
+        markSavedSoon();
+      }
+
+      function setAppStage(stage) {
+        state.stage = stage === 'stitch' ? 'stitch' : 'design';
+        document.body.dataset.stage = state.stage;
+        document.getElementById('stageDesignBtn').classList.toggle('active', state.stage === 'design');
+        document.getElementById('stageStitchBtn').classList.toggle('active', state.stage === 'stitch');
+        if (state.stage === 'stitch') {
+          computeGridCells();
+          renderStitchStage();
+        }
+        markSavedSoon();
+      }
+
+      function createLayer(name, type = 'paint') {
+        const c = document.createElement('canvas');
+        c.width = SKETCH_SIZE;
+        c.height = SKETCH_SIZE;
+        return {
+          id: uid(),
+          name,
+          type,
+          visible: true,
+          opacity: 1,
+          canvas: c,
+          ctx: c.getContext('2d', { willReadFrequently: true })
+        };
+      }
+
+      function getActiveLayer() {
+        return state.layers.find(l => l.id === state.activeLayerId) || state.layers[state.layers.length - 1];
+      }
+
+      function pushUndo() {
+        const active = getActiveLayer();
+        if (!active) return;
+        state.undoStack.push({
+          layerId: active.id,
+          data: active.ctx.getImageData(0, 0, SKETCH_SIZE, SKETCH_SIZE)
+        });
+        if (state.undoStack.length > 25) state.undoStack.shift();
+        state.redoStack = [];
+        updateUndoButtons();
+      }
+
+      function updateUndoButtons() {
+        document.getElementById('undoBtn').disabled = state.undoStack.length === 0;
+        document.getElementById('redoBtn').disabled = state.redoStack.length === 0;
+      }
+
+      function renderLayersUI() {
+        const list = document.getElementById('layersList');
+        list.innerHTML = '';
+        const count = state.layers.length;
+        document.getElementById('layerCountBadge').textContent = count + (count === 1 ? ' layer' : ' layers');
+        const active = getActiveLayer();
+        document.getElementById('activeLayerBadge').textContent = '● Layer: ' + (active ? active.name : 'None');
+
+        for (let i = state.layers.length - 1; i >= 0; i--) {
+          const lyr = state.layers[i];
+          const row = document.createElement('div');
+          row.className = 'layer-item' + (lyr.id === state.activeLayerId ? ' active' : '');
+
+          const visBtn = document.createElement('button');
+          visBtn.className = 'btn btn-xs';
+          visBtn.type = 'button';
+          visBtn.textContent = lyr.visible ? '👁' : '🙈';
+          visBtn.onclick = (e) => {
+            e.stopPropagation();
+            lyr.visible = !lyr.visible;
+            renderAll();
+            markSavedSoon();
+          };
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'layer-name';
+          nameSpan.textContent = (lyr.type === 'photo' ? '🖼 ' : '🎨 ') + lyr.name;
+
+          const opInput = document.createElement('input');
+          opInput.type = 'range';
+          opInput.min = '10';
+          opInput.max = '100';
+          opInput.value = Math.round(lyr.opacity * 100);
+          opInput.style.width = '56px';
+          opInput.onclick = (e) => e.stopPropagation();
+          opInput.oninput = (e) => {
+            lyr.opacity = Number(e.target.value) / 100;
+            compositeSketch();
+            updatePreview();
+            markSavedSoon();
+          };
+
+          const upBtn = document.createElement('button');
+          upBtn.className = 'btn btn-xs';
+          upBtn.type = 'button';
+          upBtn.textContent = '↑';
+          upBtn.disabled = i === state.layers.length - 1;
+          upBtn.onclick = (e) => {
+            e.stopPropagation();
+            const tmp = state.layers[i + 1];
+            state.layers[i + 1] = state.layers[i];
+            state.layers[i] = tmp;
+            renderAll();
+            markSavedSoon();
+          };
+
+          const downBtn = document.createElement('button');
+          downBtn.className = 'btn btn-xs';
+          downBtn.type = 'button';
+          downBtn.textContent = '↓';
+          downBtn.disabled = i === 0;
+          downBtn.onclick = (e) => {
+            e.stopPropagation();
+            const tmp = state.layers[i - 1];
+            state.layers[i - 1] = state.layers[i];
+            state.layers[i] = tmp;
+            renderAll();
+            markSavedSoon();
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn btn-xs btn-rose';
+          delBtn.type = 'button';
+          delBtn.textContent = '✕';
+          delBtn.disabled = state.layers.length <= 1;
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (state.layers.length <= 1) return;
+            state.layers.splice(i, 1);
+            if (state.activeLayerId === lyr.id) {
+              state.activeLayerId = state.layers[state.layers.length - 1].id;
+            }
+            renderAll();
+            markSavedSoon();
+          };
+
+          row.append(visBtn, nameSpan, opInput, upBtn, downBtn, delBtn);
+          row.onclick = () => {
+            state.activeLayerId = lyr.id;
+            renderLayersUI();
+            markSavedSoon();
+          };
+          list.appendChild(row);
+        }
+      }
+
+      function compositeSketch() {
+        sketchCtx.clearRect(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+        compCtx.clearRect(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+        for (const lyr of state.layers) {
+          if (!lyr.visible) continue;
+          sketchCtx.save();
+          sketchCtx.globalAlpha = lyr.opacity;
+          sketchCtx.drawImage(lyr.canvas, 0, 0);
+          sketchCtx.restore();
+
+          compCtx.save();
+          compCtx.globalAlpha = lyr.opacity;
+          compCtx.drawImage(lyr.canvas, 0, 0);
+          compCtx.restore();
+        }
+      }
+
+      function drawGuideOverlay() {
+        guideCtx.clearRect(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+        if (!state.showGuide) return;
+        const cw = SKETCH_SIZE / state.gridW;
+        const ch = SKETCH_SIZE / state.gridH;
+        guideCtx.save();
+        guideCtx.strokeStyle = 'rgba(92, 77, 71, 0.22)';
+        guideCtx.lineWidth = 1;
+        for (let x = 0; x <= state.gridW; x++) {
+          const px = Math.round(x * cw) + 0.5;
+          guideCtx.beginPath();
+          guideCtx.moveTo(px, 0);
+          guideCtx.lineTo(px, SKETCH_SIZE);
+          guideCtx.stroke();
+        }
+        for (let y = 0; y <= state.gridH; y++) {
+          const py = Math.round(y * ch) + 0.5;
+          guideCtx.beginPath();
+          guideCtx.moveTo(0, py);
+          guideCtx.lineTo(SKETCH_SIZE, py);
+          guideCtx.stroke();
+        }
+        guideCtx.restore();
+      }
+
+      function updateColorUI() {
+        document.getElementById('colorPickerInput').value = state.color;
+        document.getElementById('currentHexLabel').textContent = state.color.toUpperCase();
+        const rgb = hexToRgb(state.color);
+        const nearest = findNearestDmc(rgb.r, rgb.g, rgb.b, null);
+        document.getElementById('nearestThreadSwatch').style.background = nearest.hex;
+        document.getElementById('nearestThreadName').textContent = `DMC ${nearest.code} ${nearest.name}`;
+
+        document.querySelectorAll('.dmc-swatch').forEach(el => {
+          el.classList.toggle('active', el.dataset.hex.toUpperCase() === state.color.toUpperCase());
+        });
+      }
+
+      function buildSwatches() {
+        const grid = document.getElementById('dmcSwatchGrid');
+        grid.innerHTML = '';
+        for (const t of DMC_THREADS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dmc-swatch';
+          btn.style.background = t.hex;
+          btn.dataset.hex = t.hex;
+          btn.title = `DMC ${t.code} — ${t.name}`;
+          btn.onclick = () => {
+            state.color = t.hex;
+            if (state.tool === 'eraser') setSketchTool('brush');
+            updateColorUI();
+          };
+          grid.appendChild(btn);
+        }
+      }
+
+      function getCanvasPoint(e, canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function floodFill(ctx, startX, startY, fillHex) {
+        const sx = Math.floor(startX);
+        const sy = Math.floor(startY);
+        if (sx < 0 || sy < 0 || sx >= SKETCH_SIZE || sy >= SKETCH_SIZE) return;
+        const img = ctx.getImageData(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+        const data = img.data;
+        const idx = (sy * SKETCH_SIZE + sx) * 4;
+        const sr = data[idx], sg = data[idx + 1], sb = data[idx + 2], sa = data[idx + 3];
+        const target = hexToRgb(fillHex);
+        if (sr === target.r && sg === target.g && sb === target.b && sa === 255) return;
+
+        const tol = 36;
+        const match = (i) => {
+          return Math.abs(data[i] - sr) <= tol &&
+                 Math.abs(data[i + 1] - sg) <= tol &&
+                 Math.abs(data[i + 2] - sb) <= tol &&
+                 Math.abs(data[i + 3] - sa) <= tol;
+        };
+
+        const stack = [[sx, sy]];
+        const visited = new Uint8Array(SKETCH_SIZE * SKETCH_SIZE);
+        while (stack.length) {
+          const [x, y] = stack.pop();
+          const p = y * SKETCH_SIZE + x;
+          if (visited[p]) continue;
+          const i = p * 4;
+          if (!match(i)) continue;
+          visited[p] = 1;
+          data[i] = target.r;
+          data[i + 1] = target.g;
+          data[i + 2] = target.b;
+          data[i + 3] = 255;
+          if (x > 0) stack.push([x - 1, y]);
+          if (x < SKETCH_SIZE - 1) stack.push([x + 1, y]);
+          if (y > 0) stack.push([x, y - 1]);
+          if (y < SKETCH_SIZE - 1) stack.push([x, y + 1]);
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
+      function setSketchTool(tool) {
+        state.tool = tool;
+        document.querySelectorAll('#sketchToolGroup [data-tool]').forEach(b => {
+          b.classList.toggle('active', b.dataset.tool === tool);
+        });
+      }
+
+      function onSketchDown(e) {
+        e.preventDefault();
+        const active = getActiveLayer();
+        if (!active) return;
+        const pt = getCanvasPoint(e, sketchCanvas);
+
+        if (state.tool === 'eyedropper') {
+          const px = Math.max(0, Math.min(SKETCH_SIZE - 1, Math.floor(pt.x)));
+          const py = Math.max(0, Math.min(SKETCH_SIZE - 1, Math.floor(pt.y)));
+          const d = compCtx.getImageData(px, py, 1, 1).data;
+          if (d[3] > 10) {
+            state.color = rgbToHex(d[0], d[1], d[2]);
+            updateColorUI();
+            showToast('Picked ' + state.color);
+          }
+          return;
+        }
+
+        pushUndo();
+        if (state.tool === 'fill') {
+          floodFill(active.ctx, pt.x, pt.y, state.color);
+          compositeSketch();
+          updatePreview();
+          markSavedSoon();
+          return;
+        }
+
+        isDrawing = true;
+        drawStart = pt;
+        if (state.tool === 'line' || state.tool === 'rect') {
+          layerSnapshotBeforeDraw = active.ctx.getImageData(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+        } else {
+          drawBrushSegment(active.ctx, pt, pt);
+          compositeSketch();
+          updatePreview();
+        }
+      }
+
+      function drawBrushSegment(ctx, p1, p2) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = state.brushSize;
+        if (state.tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = state.color;
+        }
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function onSketchMove(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const active = getActiveLayer();
+        if (!active) return;
+        const pt = getCanvasPoint(e, sketchCanvas);
+
+        if (state.tool === 'brush' || state.tool === 'eraser') {
+          drawBrushSegment(active.ctx, drawStart, pt);
+          drawStart = pt;
+        } else if (state.tool === 'line' || state.tool === 'rect') {
+          active.ctx.putImageData(layerSnapshotBeforeDraw, 0, 0);
+          active.ctx.save();
+          active.ctx.strokeStyle = state.color;
+          active.ctx.lineWidth = state.brushSize;
+          active.ctx.lineCap = 'round';
+          active.ctx.lineJoin = 'round';
+          active.ctx.beginPath();
+          if (state.tool === 'line') {
+            active.ctx.moveTo(drawStart.x, drawStart.y);
+            active.ctx.lineTo(pt.x, pt.y);
+            active.ctx.stroke();
+          } else {
+            active.ctx.strokeRect(drawStart.x, drawStart.y, pt.x - drawStart.x, pt.y - drawStart.y);
+          }
+          active.ctx.restore();
+        }
+        compositeSketch();
+        updatePreview();
+      }
+
+      function onSketchUp() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        layerSnapshotBeforeDraw = null;
+        markSavedSoon();
+      }
+
+      function computeGridCells() {
+        const w = state.gridW;
+        const h = state.gridH;
+        sampleCanvas.width = w;
+        sampleCanvas.height = h;
+        sampleCtx.clearRect(0, 0, w, h);
+        sampleCtx.imageSmoothingEnabled = true;
+        sampleCtx.imageSmoothingQuality = 'medium';
+        sampleCtx.drawImage(offscreenComp, 0, 0, w, h);
+        const img = sampleCtx.getImageData(0, 0, w, h).data;
+
+        const restrictSet = state.allowedThreadCodes && state.allowedThreadCodes.length > 0
+          ? new Set(state.allowedThreadCodes)
+          : null;
+
+        const cells = [];
+        const legendMap = new Map();
+        const detectedSet = new Set();
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const key = `${x},${y}`;
+            const locked = state.lockedCells[key];
+            if (locked) {
+              if (locked.erased) {
+                cells.push(null);
+                continue;
+              }
+              const resolved = locked.thread ? resolveThreadOverride(locked.thread) : null;
+              const outRgb = resolved ? hexToRgb(resolved.hex) : { r: locked.r, g: locked.g, b: locked.b };
+              const cellData = {
+                x, y,
+                r: outRgb.r,
+                g: outRgb.g,
+                b: outRgb.b,
+                thread: resolved,
+                locked: true
+              };
+              cells.push(cellData);
+              if (resolved) {
+                const prev = legendMap.get(resolved.code) || { thread: resolved, count: 0 };
+                prev.count++;
+                legendMap.set(resolved.code, prev);
+              }
+              continue;
+            }
+
+            const i = (y * w + x) * 4;
+            const a = img[i + 3];
+            if (a < 32) {
+              cells.push(null);
+              continue;
+            }
+            const r = img[i], g = img[i + 1], b = img[i + 2];
+            const naturalThread = findNearestDmc(r, g, b, null);
+            detectedSet.add(naturalThread.code);
+
+            const matched = state.snapDmc ? findNearestDmc(r, g, b, restrictSet) : naturalThread;
+            const finalThread = state.snapDmc ? resolveThreadOverride(matched) : matched;
+            const outRgb = state.snapDmc ? hexToRgb(finalThread.hex) : { r, g, b };
+            cells.push({
+              x, y,
+              r: outRgb.r,
+              g: outRgb.g,
+              b: outRgb.b,
+              thread: finalThread,
+              locked: false
+            });
+            if (state.snapDmc) {
+              const prev = legendMap.get(finalThread.code) || { thread: finalThread, count: 0 };
+              prev.count++;
+              legendMap.set(finalThread.code, prev);
+            }
+          }
+        }
+
+        state.lastDetectedCodes = Array.from(detectedSet);
+        state.lastCells = cells;
+        state.lastLegend = Array.from(legendMap.values()).sort((a, b) => b.count - a.count);
+        return { cells, legend: state.lastLegend };
+      }
+
+      function drawCrossStitchCell(ctx, px, py, size, r, g, b, mode, symbol) {
+        const hex = rgbToHex(r, g, b);
+        if (mode === 'pixel') {
+          ctx.fillStyle = hex;
+          ctx.fillRect(px, py, size, size);
+          return;
+        }
+        if (mode === 'symbol') {
+          ctx.fillStyle = hex;
+          ctx.globalAlpha = 0.26;
+          ctx.fillRect(px, py, size, size);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#5c4d47';
+          ctx.font = `bold ${Math.max(8, Math.floor(size * 0.62))}px monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(symbol || '•', px + size / 2, py + size / 2 + 0.5);
+          return;
+        }
+
+        const pad = Math.max(1, size * 0.14);
+        const lw = Math.max(1.5, size * 0.22);
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = hex;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(px + pad, py + pad);
+        ctx.lineTo(px + size - pad, py + size - pad);
+        ctx.moveTo(px + size - pad, py + pad);
+        ctx.lineTo(px + pad, py + size - pad);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderStitchGridToCanvas(ctx, width, height, cells, gridW, gridH, cellSize, options) {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#fcfaf5';
+        ctx.fillRect(0, 0, width, height);
+
+        if (options.mode === 'stitch' && cellSize >= 7) {
+          ctx.fillStyle = 'rgba(155, 138, 125, 0.24)';
+          for (let y = 0; y <= gridH; y++) {
+            for (let x = 0; x <= gridW; x++) {
+              ctx.fillRect(x * cellSize - 0.7, y * cellSize - 0.7, 1.4, 1.4);
+            }
+          }
+        }
+
+        for (const c of cells) {
+          if (!c) continue;
+          const px = c.x * cellSize;
+          const py = c.y * cellSize;
+          drawCrossStitchCell(
+            ctx, px, py, cellSize,
+            c.r, c.g, c.b,
+            options.mode,
+            c.thread ? c.thread.symbol : '•'
+          );
+
+          if (options.showPins && c.locked) {
+            ctx.save();
+            ctx.fillStyle = '#eba998';
+            ctx.strokeStyle = '#5c4d47';
+            ctx.lineWidth = 1;
+            const dotR = Math.max(2, Math.min(4, cellSize * 0.18));
+            ctx.beginPath();
+            ctx.arc(px + cellSize - dotR - 1, py + dotR + 1, dotR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        if (options.showGrid) {
+          ctx.save();
+          for (let x = 0; x <= gridW; x++) {
+            const major = x % 10 === 0;
+            ctx.strokeStyle = major ? 'rgba(175, 115, 95, 0.42)' : 'rgba(92, 77, 71, 0.13)';
+            ctx.lineWidth = major ? 1.2 : 1;
+            const px = Math.round(x * cellSize) + 0.5;
+            ctx.beginPath();
+            ctx.moveTo(px, 0);
+            ctx.lineTo(px, height);
+            ctx.stroke();
+          }
+          for (let y = 0; y <= gridH; y++) {
+            const major = y % 10 === 0;
+            ctx.strokeStyle = major ? 'rgba(175, 115, 95, 0.42)' : 'rgba(92, 77, 71, 0.13)';
+            ctx.lineWidth = major ? 1.2 : 1;
+            const py = Math.round(y * cellSize) + 0.5;
+            ctx.beginPath();
+            ctx.moveTo(0, py);
+            ctx.lineTo(width, py);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      function updatePreview() {
+        const { cells, legend } = computeGridCells();
+        const maxDim = 448;
+        const cellSize = Math.max(4, Math.floor(maxDim / Math.max(state.gridW, state.gridH)));
+        const cw = state.gridW * cellSize;
+        const ch = state.gridH * cellSize;
+        previewCanvas.width = cw;
+        previewCanvas.height = ch;
+
+        renderStitchGridToCanvas(previewCtx, cw, ch, cells, state.gridW, state.gridH, cellSize, {
+          mode: state.renderMode,
+          showGrid: state.showGrid,
+          showPins: state.showPins
+        });
+
+        document.getElementById('stitchDimBadge').textContent = `${state.gridW} × ${state.gridH}`;
+        document.getElementById('sizeSummaryTag').textContent = `${state.gridW}×${state.gridH}`;
+        document.getElementById('lockedCountBadge').textContent = Object.keys(state.lockedCells).length;
+        document.getElementById('resetSwapsBtn').style.display =
+          Object.keys(state.threadOverrides).length > 0 ? 'inline-flex' : 'none';
+        renderLegendUI(legend);
+        drawGuideOverlay();
+        if (state.stage === 'stitch') {
+          renderStitchStage();
+        }
+      }
+
+      function computeTrimmedBounds() {
+        let minX = state.gridW, minY = state.gridH, maxX = -1, maxY = -1;
+        for (const c of state.lastCells) {
+          if (!c) continue;
+          if (c.x < minX) minX = c.x;
+          if (c.y < minY) minY = c.y;
+          if (c.x > maxX) maxX = c.x;
+          if (c.y > maxY) maxY = c.y;
+        }
+        if (maxX < minX || maxY < minY) {
+          state.trimmedBounds = { minX: 0, minY: 0, maxX: -1, maxY: -1, w: 0, h: 0 };
+        } else {
+          state.trimmedBounds = {
+            minX, minY, maxX, maxY,
+            w: maxX - minX + 1,
+            h: maxY - minY + 1
+          };
+        }
+        return state.trimmedBounds;
+      }
+
+      function updateHighlightSummary() {
+        const keys = Object.keys(state.highlightedCells);
+        const dimEl = document.getElementById('highlightDimText');
+        const detailEl = document.getElementById('highlightDetailText');
+        const markBtn = document.getElementById('markDoneBtn');
+        const unmarkBtn = document.getElementById('unmarkDoneBtn');
+        const clearBtn = document.getElementById('clearHighlightBtn');
+
+        if (keys.length === 0) {
+          dimEl.textContent = 'Drag or tap blocks to highlight (e.g. 4 × 1 block)';
+          detailEl.textContent = 'Select a row, column, or box of blocks, then tap Mark Done.';
+          markBtn.disabled = true;
+          unmarkBtn.disabled = true;
+          clearBtn.disabled = true;
+          return;
+        }
+
+        let minX = Infinity, minY = Infinity, maxX = -1, maxY = -1;
+        let stitchCount = 0;
+        let doneInSel = 0;
+        const threadCounts = new Map();
+
+        for (const k of keys) {
+          const [x, y] = k.split(',').map(Number);
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+          const cell = state.lastCells[y * state.gridW + x];
+          if (cell) {
+            stitchCount++;
+            if (state.doneCells[k]) doneInSel++;
+            if (cell.thread) {
+              threadCounts.set(cell.thread.code, (threadCounts.get(cell.thread.code) || 0) + 1);
+            }
+          }
+        }
+
+        const bw = maxX - minX + 1;
+        const bh = maxY - minY + 1;
+        const blockWord = stitchCount === 1 ? 'block' : 'blocks';
+        dimEl.textContent = `Highlighted: ${bw} × ${bh} (${stitchCount} ${blockWord})`;
+
+        const breakdown = Array.from(threadCounts.entries())
+          .map(([code, cnt]) => `DMC ${code}: ${cnt}`)
+          .join(' · ');
+        detailEl.textContent = stitchCount > 0
+          ? `${breakdown || 'Custom color'} — ${doneInSel}/${stitchCount} already done`
+          : 'Empty canvas area selected';
+
+        markBtn.disabled = stitchCount === 0;
+        unmarkBtn.disabled = doneInSel === 0;
+        clearBtn.disabled = false;
+      }
+
+      function renderStitchStage() {
+        const b = computeTrimmedBounds();
+        document.getElementById('trimmedSizeBadge').textContent = `Canvas Size: ${b.w} × ${b.h} blocks`;
+
+        let totalBlocks = 0;
+        let doneCount = 0;
+        const threadStats = new Map();
+
+        for (const c of state.lastCells) {
+          if (!c) continue;
+          totalBlocks++;
+          const key = `${c.x},${c.y}`;
+          const isDone = !!state.doneCells[key];
+          if (isDone) doneCount++;
+          if (c.thread) {
+            const entry = threadStats.get(c.thread.code) || { thread: c.thread, total: 0, done: 0 };
+            entry.total++;
+            if (isDone) entry.done++;
+            threadStats.set(c.thread.code, entry);
+          }
+        }
+
+        const pct = totalBlocks > 0 ? Math.round((doneCount / totalBlocks) * 100) : 0;
+        document.getElementById('stitchProgressText').textContent = `${doneCount} / ${totalBlocks} blocks done (${pct}%)`;
+        document.getElementById('stitchProgressBar').style.width = `${pct}%`;
+
+        const tList = document.getElementById('stitchStageThreadList');
+        tList.innerHTML = '';
+        for (const item of Array.from(threadStats.values()).sort((a, b) => (b.total - b.done) - (a.total - a.done))) {
+          const left = item.total - item.done;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-xs' + (left === 0 ? ' btn-sage' : '');
+          btn.innerHTML = `
+            <span class="legend-dot" style="background:${item.thread.hex};"></span>
+            <span>${item.thread.code} ${item.thread.name}</span>
+            <span class="pill-tag mono" style="padding:0 5px; font-size:0.68rem;">${left === 0 ? '✓ Done' : left + ' left'}</span>
+          `;
+          btn.onclick = () => {
+            state.highlightedCells = {};
+            for (const c of state.lastCells) {
+              if (!c || !c.thread || c.thread.code !== item.thread.code) continue;
+              const k = `${c.x},${c.y}`;
+              if (!state.doneCells[k]) state.highlightedCells[k] = true;
+            }
+            renderStitchStageCanvasOnly();
+            updateHighlightSummary();
+            showToast(`Highlighted remaining DMC ${item.thread.code}`);
+          };
+          tList.appendChild(btn);
+        }
+
+        renderStitchStageCanvasOnly();
+        updateHighlightSummary();
+      }
+
+      function renderStitchStageCanvasOnly() {
+        const b = state.trimmedBounds;
+        if (b.w <= 0 || b.h <= 0) {
+          stitchStageCanvas.width = 300;
+          stitchStageCanvas.height = 140;
+          stitchStageCtx.fillStyle = '#fcfaf5';
+          stitchStageCtx.fillRect(0, 0, 300, 140);
+          stitchStageCtx.fillStyle = '#8c7b74';
+          stitchStageCtx.font = 'bold 14px sans-serif';
+          stitchStageCtx.textAlign = 'center';
+          stitchStageCtx.fillText('Draw something in Design Stage first!', 150, 70);
+          return;
+        }
+
+        const cellSize = state.stitchZoom;
+        const cw = b.w * cellSize;
+        const ch = b.h * cellSize;
+        stitchStageCanvas.width = cw;
+        stitchStageCanvas.height = ch;
+
+        stitchStageCtx.clearRect(0, 0, cw, ch);
+        stitchStageCtx.fillStyle = '#fcfaf5';
+        stitchStageCtx.fillRect(0, 0, cw, ch);
+
+        for (let ty = 0; ty < b.h; ty++) {
+          for (let tx = 0; tx < b.w; tx++) {
+            const ox = b.minX + tx;
+            const oy = b.minY + ty;
+            const key = `${ox},${oy}`;
+            const cell = state.lastCells[oy * state.gridW + ox];
+            const px = tx * cellSize;
+            const py = ty * cellSize;
+            const isDone = !!state.doneCells[key];
+            const isHL = !!state.highlightedCells[key];
+
+            if (cell && !(state.stitchStageHideDone && isDone)) {
+              stitchStageCtx.save();
+              if (isDone) stitchStageCtx.globalAlpha = 0.25;
+              drawCrossStitchCell(
+                stitchStageCtx, px, py, cellSize,
+                cell.r, cell.g, cell.b,
+                state.stitchStageSymbols ? 'symbol' : 'stitch',
+                cell.thread ? cell.thread.symbol : '•'
+              );
+              stitchStageCtx.restore();
+
+              if (isDone) {
+                stitchStageCtx.save();
+                stitchStageCtx.strokeStyle = '#5c4d47';
+                stitchStageCtx.lineWidth = Math.max(1.5, cellSize * 0.1);
+                stitchStageCtx.beginPath();
+                stitchStageCtx.moveTo(px + cellSize * 0.25, py + cellSize * 0.55);
+                stitchStageCtx.lineTo(px + cellSize * 0.45, py + cellSize * 0.75);
+                stitchStageCtx.lineTo(px + cellSize * 0.78, py + cellSize * 0.28);
+                stitchStageCtx.stroke();
+                stitchStageCtx.restore();
+              }
+            }
+
+            if (isHL) {
+              stitchStageCtx.save();
+              stitchStageCtx.fillStyle = 'rgba(248, 231, 184, 0.52)';
+              stitchStageCtx.fillRect(px, py, cellSize, cellSize);
+              stitchStageCtx.strokeStyle = '#5c4d47';
+              stitchStageCtx.lineWidth = 2;
+              stitchStageCtx.strokeRect(px + 1, py + 1, cellSize - 2, cellSize - 2);
+              stitchStageCtx.restore();
+            }
+          }
+        }
+
+        stitchStageCtx.save();
+        for (let x = 0; x <= b.w; x++) {
+          const major = x % 5 === 0;
+          stitchStageCtx.strokeStyle = major ? 'rgba(175, 115, 95, 0.45)' : 'rgba(92, 77, 71, 0.15)';
+          stitchStageCtx.lineWidth = major ? 1.3 : 1;
+          const px = Math.round(x * cellSize) + 0.5;
+          stitchStageCtx.beginPath();
+          stitchStageCtx.moveTo(px, 0);
+          stitchStageCtx.lineTo(px, ch);
+          stitchStageCtx.stroke();
+        }
+        for (let y = 0; y <= b.h; y++) {
+          const major = y % 5 === 0;
+          stitchStageCtx.strokeStyle = major ? 'rgba(175, 115, 95, 0.45)' : 'rgba(92, 77, 71, 0.15)';
+          stitchStageCtx.lineWidth = major ? 1.3 : 1;
+          const py = Math.round(y * cellSize) + 0.5;
+          stitchStageCtx.beginPath();
+          stitchStageCtx.moveTo(0, py);
+          stitchStageCtx.lineTo(cw, py);
+          stitchStageCtx.stroke();
+        }
+        stitchStageCtx.restore();
+      }
+
+      function getTrimmedCoordFromEvent(e) {
+        const b = state.trimmedBounds;
+        if (b.w <= 0 || b.h <= 0) return null;
+        const rect = stitchStageCanvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        const tx = Math.max(0, Math.min(b.w - 1, Math.floor(((cx - rect.left) / rect.width) * b.w)));
+        const ty = Math.max(0, Math.min(b.h - 1, Math.floor(((cy - rect.top) / rect.height) * b.h)));
+        return { tx, ty };
+      }
+
+      function applyBoxHighlight(p1, p2) {
+        const b = state.trimmedBounds;
+        const x0 = Math.min(p1.tx, p2.tx);
+        const x1 = Math.max(p1.tx, p2.tx);
+        const y0 = Math.min(p1.ty, p2.ty);
+        const y1 = Math.max(p1.ty, p2.ty);
+        state.highlightedCells = {};
+        for (let ty = y0; ty <= y1; ty++) {
+          for (let tx = x0; tx <= x1; tx++) {
+            const ox = b.minX + tx;
+            const oy = b.minY + ty;
+            state.highlightedCells[`${ox},${oy}`] = true;
+          }
+        }
+        renderStitchStageCanvasOnly();
+        updateHighlightSummary();
+      }
+
+      function applyTapHighlight(pt) {
+        const b = state.trimmedBounds;
+        const ox = b.minX + pt.tx;
+        const oy = b.minY + pt.ty;
+        const key = `${ox},${oy}`;
+        if (stitchTapToggleTarget) {
+          state.highlightedCells[key] = true;
+        } else {
+          delete state.highlightedCells[key];
+        }
+        renderStitchStageCanvasOnly();
+        updateHighlightSummary();
+      }
+
+      function renderLegendUI(legend) {
+        const grid = document.getElementById('threadLegendGrid');
+        grid.innerHTML = '';
+
+        const totalStitches = legend.reduce((acc, item) => acc + item.count, 0);
+        document.getElementById('totalStitchesBadge').textContent = `${totalStitches} st`;
+
+        const map = new Map();
+        for (const item of legend) {
+          map.set(item.thread.code, { thread: item.thread, count: item.count, included: true });
+        }
+        if (state.allowedThreadCodes) {
+          for (const code of state.lastDetectedCodes) {
+            const resolved = resolveThreadOverride(DMC_THREADS.find(d => d.code === code));
+            if (resolved && !map.has(resolved.code)) {
+              map.set(resolved.code, { thread: resolved, count: 0, included: false });
+            }
+          }
+        }
+
+        const items = Array.from(map.values()).sort((a, b) => b.count - a.count);
+        const includedCount = items.filter(i => i.included).length;
+        document.getElementById('threadCountBadge').textContent = `${includedCount}`;
+
+        if (items.length === 0) {
+          grid.innerHTML = '<span style="font-size:0.8rem; color:var(--ink-soft);">Sketch or upload a photo to match DMC threads.</span>';
+          return;
+        }
+
+        const allVisibleCodes = items.map(i => i.thread.code);
+
+        for (const item of items) {
+          const wrap = document.createElement('div');
+          wrap.className = 'legend-chip-wrap' + (item.included ? '' : ' excluded');
+
+          const mainBtn = document.createElement('button');
+          mainBtn.type = 'button';
+          mainBtn.className = 'legend-chip-main';
+          mainBtn.title = 'Click to switch this thread color';
+          mainBtn.innerHTML = `
+            <span class="legend-dot" style="background:${item.thread.hex};"></span>
+            <span>${item.thread.code} ${item.thread.name}</span>
+            <span class="pill-tag mono" style="padding:0 5px; font-size:0.68rem;">${item.count}</span>
+          `;
+          mainBtn.onclick = () => openSwitchThreadModal(item.thread);
+
+          const xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.className = 'legend-chip-x';
+          xBtn.textContent = item.included ? '×' : '+';
+          xBtn.title = item.included ? 'Exclude this thread color' : 'Restore this thread color';
+          xBtn.onclick = (e) => {
+            e.stopPropagation();
+            toggleThreadFilter(item.thread.code, allVisibleCodes);
+          };
+
+          wrap.append(mainBtn, xBtn);
+          grid.appendChild(wrap);
+        }
+      }
+
+      function openSwitchThreadModal(thread) {
+        switchTargetCode = thread.code;
+        document.getElementById('switchThreadSubtitle').textContent =
+          `Replacing DMC ${thread.code} (${thread.name}) — tap a new color:`;
+
+        const grid = document.getElementById('switchSwatchGrid');
+        grid.innerHTML = '';
+        for (const t of DMC_THREADS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'switch-swatch-btn';
+          btn.innerHTML = `
+            <span class="legend-dot" style="background:${t.hex};"></span>
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.code} ${t.name}</span>
+          `;
+          btn.onclick = () => {
+            if (t.code === switchTargetCode) {
+              delete state.threadOverrides[switchTargetCode];
+            } else {
+              state.threadOverrides[switchTargetCode] = t.code;
+              for (const k of Object.keys(state.threadOverrides)) {
+                if (state.threadOverrides[k] === switchTargetCode) {
+                  state.threadOverrides[k] = t.code;
+                }
+              }
+            }
+            document.getElementById('switchThreadModal').classList.remove('open');
+            updatePreview();
+            markSavedSoon();
+            showToast(`Switched ${switchTargetCode} ➜ DMC ${t.code} ${t.name}`);
+          };
+          grid.appendChild(btn);
+        }
+        document.getElementById('switchThreadModal').classList.add('open');
+      }
+
+      function toggleThreadFilter(code, allVisibleCodes) {
+        if (!state.allowedThreadCodes) {
+          if (allVisibleCodes.length <= 1) {
+            showToast('Keep at least 1 thread selected!');
+            return;
+          }
+          state.allowedThreadCodes = allVisibleCodes.filter(c => c !== code);
+        } else if (state.allowedThreadCodes.includes(code)) {
+          if (state.allowedThreadCodes.length <= 1) {
+            showToast('Keep at least 1 thread selected!');
+            return;
+          }
+          state.allowedThreadCodes = state.allowedThreadCodes.filter(c => c !== code);
+        } else {
+          state.allowedThreadCodes = [...state.allowedThreadCodes, code];
+        }
+        updatePreview();
+        markSavedSoon();
+      }
+
+      function limitTopThreads(n) {
+        state.allowedThreadCodes = null;
+        const { legend } = computeGridCells();
+        const top = legend.slice(0, n).map(i => i.thread.code);
+        if (top.length === 0) return;
+        state.allowedThreadCodes = top;
+        updatePreview();
+        markSavedSoon();
+        showToast(`Filtered to Top ${top.length} threads`);
+      }
+
+      function handleStitchEditAtEvent(e) {
+        if (!state.stitchTool) return;
+        const rect = previewCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const cx = Math.floor(((clientX - rect.left) / rect.width) * state.gridW);
+        const cy = Math.floor(((clientY - rect.top) / rect.height) * state.gridH);
+        if (cx < 0 || cy < 0 || cx >= state.gridW || cy >= state.gridH) return;
+
+        const key = `${cx},${cy}`;
+        if (state.stitchTool === 'paint') {
+          const rgb = hexToRgb(state.color);
+          const thread = findNearestDmc(rgb.r, rgb.g, rgb.b, null);
+          const outRgb = state.snapDmc ? hexToRgb(thread.hex) : rgb;
+          state.lockedCells[key] = { r: outRgb.r, g: outRgb.g, b: outRgb.b, thread };
+        } else if (state.stitchTool === 'erase') {
+          state.lockedCells[key] = { erased: true };
+        } else if (state.stitchTool === 'unlock') {
+          delete state.lockedCells[key];
+        } else if (state.stitchTool === 'pick') {
+          const cell = state.lastCells[cy * state.gridW + cx];
+          if (cell) {
+            state.color = cell.thread ? cell.thread.hex : rgbToHex(cell.r, cell.g, cell.b);
+            updateColorUI();
+            showToast('Picked ' + state.color);
+          }
+          isStitchPainting = false;
+          return;
+        }
+        updatePreview();
+        markSavedSoon();
+      }
+
+      function setGridSize(w, h) {
+        w = Math.max(8, Math.min(96, Math.round(w)));
+        h = Math.max(8, Math.min(96, Math.round(h)));
+        state.gridW = w;
+        state.gridH = h;
+        document.getElementById('gridWidthInput').value = w;
+        document.getElementById('gridHeightInput').value = h;
+        document.getElementById('gridWidthLabel').textContent = `${w} stitches`;
+        document.getElementById('gridHeightLabel').textContent = `${h} stitches`;
+        document.querySelectorAll('.preset-size-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.w) === w && Number(b.dataset.h) === h);
+        });
+        updatePreview();
+        markSavedSoon();
+      }
+
+      function setupDragResizeHandles() {
+        const attach = (el, mode) => {
+          let startX, startY, startW, startH;
+          const onMove = (ev) => {
+            const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+            const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+            const dx = Math.round((cx - startX) / 5);
+            const dy = Math.round((cy - startY) / 5);
+            let nw = startW;
+            let nh = startH;
+            if (mode === 'right') {
+              nw = startW + dx;
+              if (state.lockRatio) nh = nw;
+            } else if (mode === 'bottom') {
+              nh = startH + dy;
+              if (state.lockRatio) nw = nh;
+            } else {
+              nw = startW + dx;
+              nh = state.lockRatio ? nw : startH + dy;
+            }
+            setGridSize(nw, nh);
+          };
+          const onUp = () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            window.removeEventListener('touchmove', onMove);
+            window.removeEventListener('touchend', onUp);
+          };
+          const onDown = (ev) => {
+            ev.preventDefault();
+            startX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+            startY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+            startW = state.gridW;
+            startH = state.gridH;
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            window.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onUp);
+          };
+          el.addEventListener('mousedown', onDown);
+          el.addEventListener('touchstart', onDown, { passive: false });
+        };
+
+        attach(document.getElementById('resizeRight'), 'right');
+        attach(document.getElementById('resizeBottom'), 'bottom');
+        attach(document.getElementById('resizeCorner'), 'corner');
+      }
+
+      function handlePhotoFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const lyr = createLayer(file.name.replace(/\.[^.]+$/, '').slice(0, 18), 'photo');
+            const scale = Math.min(SKETCH_SIZE / img.width, SKETCH_SIZE / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            lyr.ctx.drawImage(img, (SKETCH_SIZE - dw) / 2, (SKETCH_SIZE - dh) / 2, dw, dh);
+            state.layers.push(lyr);
+            state.activeLayerId = lyr.id;
+            renderAll();
+            markSavedSoon();
+            showToast(`Uploaded "${file.name}"`);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function loadCozyTemplate(name) {
+        if (!name) return;
+        const lyr = createLayer('Template: ' + name, 'paint');
+        const ctx = lyr.ctx;
+        ctx.clearRect(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+
+        if (name === 'heart') {
+          ctx.fillStyle = '#E31D3B';
+          ctx.beginPath();
+          ctx.moveTo(240, 380);
+          ctx.bezierCurveTo(80, 270, 70, 120, 165, 110);
+          ctx.bezierCurveTo(215, 105, 240, 155, 240, 155);
+          ctx.bezierCurveTo(240, 155, 265, 105, 315, 110);
+          ctx.bezierCurveTo(410, 120, 400, 270, 240, 380);
+          ctx.fill();
+          ctx.fillStyle = '#F9B8C8';
+          ctx.beginPath();
+          ctx.arc(155, 175, 28, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (name === 'cottage') {
+          ctx.fillStyle = '#B8DCF2';
+          ctx.fillRect(40, 40, 400, 300);
+          ctx.fillStyle = '#39A949';
+          ctx.fillRect(40, 320, 400, 120);
+          ctx.fillStyle = '#F5EFE0';
+          ctx.fillRect(140, 210, 200, 140);
+          ctx.fillStyle = '#C72434';
+          ctx.beginPath();
+          ctx.moveTo(110, 215);
+          ctx.lineTo(240, 110);
+          ctx.lineTo(370, 215);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#945B32';
+          ctx.fillRect(215, 265, 50, 85);
+          ctx.fillStyle = '#FFD60A';
+          ctx.fillRect(160, 245, 38, 38);
+          ctx.fillRect(282, 245, 38, 38);
+        } else if (name === 'cat') {
+          ctx.fillStyle = '#FFB338';
+          ctx.beginPath();
+          ctx.arc(240, 280, 115, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(140, 205); ctx.lineTo(135, 115); ctx.lineTo(205, 175); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(340, 205); ctx.lineTo(345, 115); ctx.lineTo(275, 175); ctx.fill();
+          ctx.fillStyle = '#1B1B1B';
+          ctx.beginPath(); ctx.arc(195, 265, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(285, 265, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#D8417E';
+          ctx.beginPath(); ctx.arc(240, 295, 10, 0, Math.PI * 2); ctx.fill();
+        } else if (name === 'botanical') {
+          ctx.strokeStyle = '#146B33';
+          ctx.lineWidth = 14;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(240, 410);
+          ctx.quadraticCurveTo(235, 240, 240, 80);
+          ctx.stroke();
+          const leaves = [[240, 320, -1], [240, 250, 1], [240, 185, -1], [240, 125, 1]];
+          ctx.fillStyle = '#39A949';
+          for (const [lx, ly, dir] of leaves) {
+            ctx.beginPath();
+            ctx.ellipse(lx + dir * 55, ly - 15, 55, 26, dir * -0.45, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (name === 'sunset') {
+          const bands = ['#85469D', '#D8417E', '#FF5A24', '#FFB338', '#FFF275'];
+          bands.forEach((col, i) => {
+            ctx.fillStyle = col;
+            ctx.fillRect(40, 40 + i * 56, 400, 60);
+          });
+          ctx.fillStyle = '#FFD60A';
+          ctx.beginPath();
+          ctx.arc(240, 275, 68, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = '#1B8CD8';
+          ctx.fillRect(40, 275, 400, 165);
+        }
+
+        state.layers = [lyr];
+        state.activeLayerId = lyr.id;
+        state.lockedCells = {};
+        state.allowedThreadCodes = null;
+        state.threadOverrides = {};
+        state.doneCells = {};
+        state.highlightedCells = {};
+        renderAll();
+        markSavedSoon();
+      }
+
+      function populateDevicePresets() {
+        const sel = document.getElementById('devicePresetSelect');
+        sel.innerHTML = '';
+        const list = DEVICE_PRESETS[state.deviceType] || DEVICE_PRESETS.mobile;
+        list.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p.diag;
+          opt.textContent = p.label;
+          if (Math.abs(p.diag - state.screenDiag) < 0.05) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        document.getElementById('deviceTypeMobileBtn').classList.toggle('active', state.deviceType === 'mobile');
+        document.getElementById('deviceTypeMonitorBtn').classList.toggle('active', state.deviceType === 'monitor');
+      }
+
+      function updateRealSizePreview() {
+        const sw = window.screen.width || 390;
+        const sh = window.screen.height || 844;
+        const dpr = window.devicePixelRatio || 1;
+        const diagIn = Math.max(4, Number(document.getElementById('screenDiagInput').value) || 6.2);
+        state.screenDiag = diagIn;
+
+        const cssDiagPx = Math.sqrt(sw * sw + sh * sh);
+        const cssPpi = cssDiagPx / diagIn;
+        const physicalPpi = cssPpi * dpr;
+
+        document.getElementById('detectedScreenInfo').textContent =
+          `Detected: ${sw}×${sh} CSS px (DPR ${dpr.toFixed(2)}×)`;
+        document.getElementById('computedPpiReadout').value = `${Math.round(physicalPpi)} PPI`;
+
+        const stitchIn = 1 / Math.max(4, state.fabricTc);
+        const cellCssPx = Math.max(4, stitchIn * cssPpi);
+        const physWIn = state.gridW * stitchIn;
+        const physHIn = state.gridH * stitchIn;
+        const physWCm = physWIn * 2.54;
+        const physHCm = physHIn * 2.54;
+
+        document.getElementById('realPhysicalSizeBadge').textContent =
+          `Size: ${physWCm.toFixed(1)} × ${physHCm.toFixed(1)} cm (${physWIn.toFixed(2)} × ${physHIn.toFixed(2)} in)`;
+        document.getElementById('realCellPxBadge').textContent =
+          `1 stitch = ${cellCssPx.toFixed(1)} CSS px`;
+
+        const cw = Math.round(state.gridW * cellCssPx);
+        const ch = Math.round(state.gridH * cellCssPx);
+        realSizeCanvas.width = cw;
+        realSizeCanvas.height = ch;
+
+        renderStitchGridToCanvas(realSizeCtx, cw, ch, state.lastCells, state.gridW, state.gridH, cellCssPx, {
+          mode: state.renderMode,
+          showGrid: state.showGrid,
+          showPins: false
+        });
+      }
+
+      function serializeProject() {
+        return {
+          version: 8,
+          theme: state.theme,
+          palette: state.palette,
+          stage: state.stage,
+          gridW: state.gridW,
+          gridH: state.gridH,
+          lockRatio: state.lockRatio,
+          renderMode: state.renderMode,
+          snapDmc: state.snapDmc,
+          showGrid: state.showGrid,
+          showPins: state.showPins,
+          color: state.color,
+          allowedThreadCodes: state.allowedThreadCodes,
+          threadOverrides: state.threadOverrides,
+          lockedCells: state.lockedCells,
+          doneCells: state.doneCells,
+          stitchZoom: state.stitchZoom,
+          deviceType: state.deviceType,
+          screenDiag: state.screenDiag,
+          fabricTc: state.fabricTc,
+          activeLayerId: state.activeLayerId,
+          layers: state.layers.map(l => ({
+            id: l.id,
+            name: l.name,
+            type: l.type,
+            visible: l.visible,
+            opacity: l.opacity,
+            dataUrl: l.canvas.toDataURL('image/png')
+          }))
+        };
+      }
+
+      function saveToLocalStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeProject()));
+        } catch (err) {}
+      }
+
+      function loadProjectObject(data) {
+        if (!data || !Array.isArray(data.layers) || data.layers.length === 0) return false;
+        state.theme = ['cozy', 'pixel', 'game'].includes(data.theme) ? data.theme : 'cozy';
+        state.palette = ['oat', 'matcha', 'berry', 'sky', 'lavender', 'dusk'].includes(data.palette) ? data.palette : 'oat';
+        state.stage = data.stage === 'stitch' ? 'stitch' : 'design';
+        state.gridW = data.gridW || 32;
+        state.gridH = data.gridH || 32;
+        state.lockRatio = data.lockRatio !== false;
+        state.renderMode = data.renderMode || 'stitch';
+        state.snapDmc = data.snapDmc !== false;
+        state.showGrid = data.showGrid !== false;
+        state.showPins = data.showPins !== false;
+        state.color = data.color || '#d94f4f';
+        state.allowedThreadCodes = data.allowedThreadCodes || null;
+        state.threadOverrides = data.threadOverrides || {};
+        state.lockedCells = data.lockedCells || {};
+        state.doneCells = data.doneCells || {};
+        state.highlightedCells = {};
+        state.stitchZoom = data.stitchZoom || 22;
+        state.deviceType = data.deviceType || 'mobile';
+        state.screenDiag = data.screenDiag || 6.2;
+        state.fabricTc = data.fabricTc || 14;
+
+        const loadedLayers = [];
+        let pending = data.layers.length;
+        data.layers.forEach((ld, idx) => {
+          const lyr = createLayer(ld.name || `Layer ${idx + 1}`, ld.type || 'paint');
+          lyr.id = ld.id || uid();
+          lyr.visible = ld.visible !== false;
+          lyr.opacity = typeof ld.opacity === 'number' ? ld.opacity : 1;
+          loadedLayers.push(lyr);
+          const img = new Image();
+          img.onload = () => {
+            lyr.ctx.drawImage(img, 0, 0, SKETCH_SIZE, SKETCH_SIZE);
+            pending--;
+            if (pending === 0) {
+              state.layers = loadedLayers;
+              state.activeLayerId = data.activeLayerId || loadedLayers[loadedLayers.length - 1].id;
+              syncControlsFromState();
+              renderAll();
+              setTheme(state.theme);
+              setPalette(state.palette);
+              setAppStage(state.stage);
+            }
+          };
+          img.onerror = () => {
+            pending--;
+            if (pending === 0) {
+              state.layers = loadedLayers;
+              state.activeLayerId = loadedLayers[loadedLayers.length - 1].id;
+              syncControlsFromState();
+              renderAll();
+              setTheme(state.theme);
+              setPalette(state.palette);
+              setAppStage(state.stage);
+            }
+          };
+          img.src = ld.dataUrl;
+        });
+        return true;
+      }
+
+      function syncControlsFromState() {
+        document.getElementById('themeSelect').value = state.theme;
+        document.getElementById('paletteSelect').value = state.palette;
+        document.getElementById('gridWidthInput').value = state.gridW;
+        document.getElementById('gridHeightInput').value = state.gridH;
+        document.getElementById('gridWidthLabel').textContent = `${state.gridW} stitches`;
+        document.getElementById('gridHeightLabel').textContent = `${state.gridH} stitches`;
+        document.getElementById('lockRatioCheck').checked = state.lockRatio;
+        document.getElementById('snapDmcCheck').checked = state.snapDmc;
+        document.getElementById('showGridCheck').checked = state.showGrid;
+        document.getElementById('showPinsCheck').checked = state.showPins;
+        document.getElementById('stitchZoomInput').value = state.stitchZoom;
+        document.getElementById('stitchZoomLabel').textContent = state.stitchZoom + 'px';
+        document.querySelectorAll('[data-render-mode]').forEach(b => {
+          b.classList.toggle('active', b.dataset.renderMode === state.renderMode);
+        });
+        updateColorUI();
+      }
+
+      function renderAll() {
+        renderLayersUI();
+        compositeSketch();
+        updatePreview();
+      }
+
+      function init() {
+        buildSwatches();
+        setupDragResizeHandles();
+
+        document.getElementById('themeSelect').addEventListener('change', (e) => {
+          setTheme(e.target.value);
+        });
+        document.getElementById('paletteSelect').addEventListener('change', (e) => {
+          setPalette(e.target.value);
+        });
+
+        document.getElementById('stageDesignBtn').addEventListener('click', () => setAppStage('design'));
+        document.getElementById('stageStitchBtn').addEventListener('click', () => setAppStage('stitch'));
+        document.getElementById('backToDesignBtn').addEventListener('click', () => setAppStage('design'));
+
+        document.getElementById('selectModeBoxBtn').addEventListener('click', () => {
+          state.stitchSelectMode = 'box';
+          document.getElementById('selectModeBoxBtn').classList.add('active');
+          document.getElementById('selectModeTapBtn').classList.remove('active');
+        });
+        document.getElementById('selectModeTapBtn').addEventListener('click', () => {
+          state.stitchSelectMode = 'tap';
+          document.getElementById('selectModeTapBtn').classList.add('active');
+          document.getElementById('selectModeBoxBtn').classList.remove('active');
+        });
+        document.getElementById('stitchStageSymbolsCheck').addEventListener('change', (e) => {
+          state.stitchStageSymbols = e.target.checked;
+          renderStitchStageCanvasOnly();
+        });
+        document.getElementById('stitchStageHideDoneCheck').addEventListener('change', (e) => {
+          state.stitchStageHideDone = e.target.checked;
+          renderStitchStageCanvasOnly();
+        });
+        document.getElementById('stitchZoomInput').addEventListener('input', (e) => {
+          state.stitchZoom = Number(e.target.value);
+          document.getElementById('stitchZoomLabel').textContent = state.stitchZoom + 'px';
+          renderStitchStageCanvasOnly();
+          markSavedSoon();
+        });
+
+        stitchStageCanvas.addEventListener('mousedown', (e) => {
+          const pt = getTrimmedCoordFromEvent(e);
+          if (!pt) return;
+          isStitchStageSelecting = true;
+          stitchSelectStart = pt;
+          if (state.stitchSelectMode === 'box') {
+            applyBoxHighlight(pt, pt);
+          } else {
+            const b = state.trimmedBounds;
+            const key = `${b.minX + pt.tx},${b.minY + pt.ty}`;
+            stitchTapToggleTarget = !state.highlightedCells[key];
+            applyTapHighlight(pt);
+          }
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isStitchStageSelecting) return;
+          const pt = getTrimmedCoordFromEvent(e);
+          if (!pt) return;
+          if (state.stitchSelectMode === 'box') {
+            applyBoxHighlight(stitchSelectStart, pt);
+          } else {
+            applyTapHighlight(pt);
+          }
+        });
+        window.addEventListener('mouseup', () => { isStitchStageSelecting = false; });
+
+        stitchStageCanvas.addEventListener('touchstart', (e) => {
+          const pt = getTrimmedCoordFromEvent(e);
+          if (!pt) return;
+          e.preventDefault();
+          isStitchStageSelecting = true;
+          stitchSelectStart = pt;
+          if (state.stitchSelectMode === 'box') {
+            applyBoxHighlight(pt, pt);
+          } else {
+            const b = state.trimmedBounds;
+            const key = `${b.minX + pt.tx},${b.minY + pt.ty}`;
+            stitchTapToggleTarget = !state.highlightedCells[key];
+            applyTapHighlight(pt);
+          }
+        }, { passive: false });
+        stitchStageCanvas.addEventListener('touchmove', (e) => {
+          if (!isStitchStageSelecting) return;
+          e.preventDefault();
+          const pt = getTrimmedCoordFromEvent(e);
+          if (!pt) return;
+          if (state.stitchSelectMode === 'box') {
+            applyBoxHighlight(stitchSelectStart, pt);
+          } else {
+            applyTapHighlight(pt);
+          }
+        }, { passive: false });
+        stitchStageCanvas.addEventListener('touchend', () => { isStitchStageSelecting = false; });
+
+        document.getElementById('markDoneBtn').addEventListener('click', () => {
+          let marked = 0;
+          for (const k of Object.keys(state.highlightedCells)) {
+            const [x, y] = k.split(',').map(Number);
+            if (state.lastCells[y * state.gridW + x]) {
+              state.doneCells[k] = true;
+              marked++;
+            }
+          }
+          state.highlightedCells = {};
+          renderStitchStage();
+          markSavedSoon();
+          showToast(`Marked ${marked} blocks as done!`);
+        });
+
+        document.getElementById('unmarkDoneBtn').addEventListener('click', () => {
+          let unmarked = 0;
+          for (const k of Object.keys(state.highlightedCells)) {
+            if (state.doneCells[k]) {
+              delete state.doneCells[k];
+              unmarked++;
+            }
+          }
+          state.highlightedCells = {};
+          renderStitchStage();
+          markSavedSoon();
+          showToast(`Unmarked ${unmarked} blocks`);
+        });
+
+        document.getElementById('clearHighlightBtn').addEventListener('click', () => {
+          state.highlightedCells = {};
+          renderStitchStageCanvasOnly();
+          updateHighlightSummary();
+        });
+
+        document.getElementById('resetStitchProgressBtn').addEventListener('click', () => {
+          state.doneCells = {};
+          state.highlightedCells = {};
+          renderStitchStage();
+          markSavedSoon();
+          showToast('Reset stitching progress');
+        });
+
+        document.querySelectorAll('#sketchToolGroup [data-tool]').forEach(btn => {
+          btn.addEventListener('click', () => setSketchTool(btn.dataset.tool));
+        });
+
+        document.getElementById('brushSizeInput').addEventListener('input', (e) => {
+          state.brushSize = Number(e.target.value);
+          document.getElementById('brushSizeLabel').textContent = state.brushSize + 'px';
+        });
+
+        document.getElementById('toggleGuideCheck').addEventListener('change', (e) => {
+          state.showGuide = e.target.checked;
+          drawGuideOverlay();
+        });
+
+        document.getElementById('colorPickerInput').addEventListener('input', (e) => {
+          state.color = e.target.value.toUpperCase();
+          if (state.tool === 'eraser') setSketchTool('brush');
+          updateColorUI();
+        });
+
+        document.getElementById('useNearestThreadBtn').addEventListener('click', () => {
+          const rgb = hexToRgb(state.color);
+          const nearest = findNearestDmc(rgb.r, rgb.g, rgb.b, null);
+          state.color = nearest.hex;
+          updateColorUI();
+          showToast(`Using DMC ${nearest.code}`);
+        });
+
+        document.getElementById('undoBtn').addEventListener('click', () => {
+          const item = state.undoStack.pop();
+          if (!item) return;
+          const lyr = state.layers.find(l => l.id === item.layerId);
+          if (lyr) {
+            state.redoStack.push({ layerId: lyr.id, data: lyr.ctx.getImageData(0, 0, SKETCH_SIZE, SKETCH_SIZE) });
+            lyr.ctx.putImageData(item.data, 0, 0);
+            compositeSketch();
+            updatePreview();
+            markSavedSoon();
+          }
+          updateUndoButtons();
+        });
+
+        document.getElementById('redoBtn').addEventListener('click', () => {
+          const item = state.redoStack.pop();
+          if (!item) return;
+          const lyr = state.layers.find(l => l.id === item.layerId);
+          if (lyr) {
+            state.undoStack.push({ layerId: lyr.id, data: lyr.ctx.getImageData(0, 0, SKETCH_SIZE, SKETCH_SIZE) });
+            lyr.ctx.putImageData(item.data, 0, 0);
+            compositeSketch();
+            updatePreview();
+            markSavedSoon();
+          }
+          updateUndoButtons();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (state.stage !== 'design') return;
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+            e.preventDefault();
+            document.getElementById('undoBtn').click();
+          } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+            e.preventDefault();
+            document.getElementById('redoBtn').click();
+          }
+        });
+
+        document.getElementById('clearLayerBtn').addEventListener('click', () => {
+          const active = getActiveLayer();
+          if (!active) return;
+          pushUndo();
+          active.ctx.clearRect(0, 0, SKETCH_SIZE, SKETCH_SIZE);
+          compositeSketch();
+          updatePreview();
+          markSavedSoon();
+        });
+
+        document.getElementById('addPaintLayerBtn').addEventListener('click', () => {
+          const lyr = createLayer(`Paint ${state.layers.length + 1}`, 'paint');
+          state.layers.push(lyr);
+          state.activeLayerId = lyr.id;
+          renderAll();
+          markSavedSoon();
+        });
+
+        document.getElementById('addPhotoLayerBtn').addEventListener('click', () => {
+          document.getElementById('photoInput').click();
+        });
+        document.getElementById('uploadPhotoHeaderBtn').addEventListener('click', () => {
+          document.getElementById('photoInput').click();
+        });
+        document.getElementById('photoInput').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        document.getElementById('mergeDownBtn').addEventListener('click', () => {
+          const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
+          if (idx <= 0) {
+            showToast('Select a higher layer to merge');
+            return;
+          }
+          const top = state.layers[idx];
+          const bottom = state.layers[idx - 1];
+          bottom.ctx.save();
+          bottom.ctx.globalAlpha = top.opacity;
+          bottom.ctx.drawImage(top.canvas, 0, 0);
+          bottom.ctx.restore();
+          state.layers.splice(idx, 1);
+          state.activeLayerId = bottom.id;
+          renderAll();
+          markSavedSoon();
+        });
+
+        const dropZone = document.getElementById('sketchDropZone');
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropZone.classList.add('drag-over');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('drag-over');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handlePhotoFile(e.dataTransfer.files[0]);
+          }
+        });
+
+        sketchCanvas.addEventListener('mousedown', onSketchDown);
+        window.addEventListener('mousemove', onSketchMove);
+        window.addEventListener('mouseup', onSketchUp);
+        sketchCanvas.addEventListener('touchstart', onSketchDown, { passive: false });
+        sketchCanvas.addEventListener('touchmove', onSketchMove, { passive: false });
+        sketchCanvas.addEventListener('touchend', onSketchUp);
+
+        document.querySelectorAll('[data-render-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.renderMode = btn.dataset.renderMode;
+            document.querySelectorAll('[data-render-mode]').forEach(b => b.classList.toggle('active', b === btn));
+            updatePreview();
+            markSavedSoon();
+          });
+        });
+
+        document.querySelectorAll('#stitchEditorGroup [data-stitch-tool]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.stitchTool;
+            state.stitchTool = state.stitchTool === t ? null : t;
+            document.querySelectorAll('#stitchEditorGroup [data-stitch-tool]').forEach(b => {
+              b.classList.toggle('active', b.dataset.stitchTool === state.stitchTool);
+            });
+          });
+        });
+
+        previewCanvas.addEventListener('mousedown', (e) => {
+          if (!state.stitchTool) return;
+          isStitchPainting = true;
+          handleStitchEditAtEvent(e);
+        });
+        previewCanvas.addEventListener('mousemove', (e) => {
+          if (isStitchPainting) handleStitchEditAtEvent(e);
+        });
+        window.addEventListener('mouseup', () => { isStitchPainting = false; });
+        previewCanvas.addEventListener('touchstart', (e) => {
+          if (!state.stitchTool) return;
+          e.preventDefault();
+          isStitchPainting = true;
+          handleStitchEditAtEvent(e);
+        }, { passive: false });
+        previewCanvas.addEventListener('touchmove', (e) => {
+          if (!isStitchPainting) return;
+          e.preventDefault();
+          handleStitchEditAtEvent(e);
+        }, { passive: false });
+        previewCanvas.addEventListener('touchend', () => { isStitchPainting = false; });
+
+        document.getElementById('snapDmcCheck').addEventListener('change', (e) => {
+          state.snapDmc = e.target.checked;
+          updatePreview();
+          markSavedSoon();
+        });
+        document.getElementById('showGridCheck').addEventListener('change', (e) => {
+          state.showGrid = e.target.checked;
+          updatePreview();
+          markSavedSoon();
+        });
+        document.getElementById('showPinsCheck').addEventListener('change', (e) => {
+          state.showPins = e.target.checked;
+          updatePreview();
+          markSavedSoon();
+        });
+        document.getElementById('unlockAllBtn').addEventListener('click', () => {
+          state.lockedCells = {};
+          updatePreview();
+          markSavedSoon();
+          showToast('Reset pinned edits');
+        });
+
+        document.getElementById('lockRatioCheck').addEventListener('change', (e) => {
+          state.lockRatio = e.target.checked;
+          markSavedSoon();
+        });
+        document.getElementById('gridWidthInput').addEventListener('input', (e) => {
+          const w = Number(e.target.value);
+          setGridSize(w, state.lockRatio ? w : state.gridH);
+        });
+        document.getElementById('gridHeightInput').addEventListener('input', (e) => {
+          const h = Number(e.target.value);
+          setGridSize(state.lockRatio ? h : state.gridW, h);
+        });
+        document.querySelectorAll('.preset-size-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const w = Number(btn.dataset.w);
+            const h = Number(btn.dataset.h);
+            if (w !== h) {
+              state.lockRatio = false;
+              document.getElementById('lockRatioCheck').checked = false;
+            }
+            setGridSize(w, h);
+          });
+        });
+
+        document.getElementById('top3Btn').addEventListener('click', () => limitTopThreads(3));
+        document.getElementById('top6Btn').addEventListener('click', () => limitTopThreads(6));
+        document.getElementById('useAllThreadsBtn').addEventListener('click', () => {
+          state.allowedThreadCodes = null;
+          updatePreview();
+          markSavedSoon();
+          showToast('Showing all detected threads');
+        });
+        document.getElementById('forceActiveThreadBtn').addEventListener('click', () => {
+          const rgb = hexToRgb(state.color);
+          const t = findNearestDmc(rgb.r, rgb.g, rgb.b, null);
+          if (!state.allowedThreadCodes) {
+            state.allowedThreadCodes = [...state.lastDetectedCodes];
+          }
+          if (!state.allowedThreadCodes.includes(t.code)) {
+            state.allowedThreadCodes.push(t.code);
+          }
+          updatePreview();
+          markSavedSoon();
+          showToast(`Added DMC ${t.code}`);
+        });
+        document.getElementById('resetSwapsBtn').addEventListener('click', () => {
+          state.threadOverrides = {};
+          updatePreview();
+          markSavedSoon();
+          showToast('Reset thread color swaps');
+        });
+
+        document.getElementById('closeSwitchModalBtn').addEventListener('click', () => {
+          document.getElementById('switchThreadModal').classList.remove('open');
+        });
+
+        document.getElementById('templateSelect').addEventListener('change', (e) => {
+          loadCozyTemplate(e.target.value);
+          e.target.value = '';
+        });
+
+        document.querySelectorAll('.mobile-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.mobile-tab').forEach(t => t.classList.toggle('active', t === tab));
+            document.getElementById('workspace').dataset.mobileView = tab.dataset.view;
+          });
+        });
+
+        document.getElementById('exportPngBtn').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.download = `stitchcraft-${state.gridW}x${state.gridH}.png`;
+          a.href = previewCanvas.toDataURL('image/png');
+          a.click();
+          showToast('Exported PNG!');
+        });
+
+        const realModal = document.getElementById('realSizeModal');
+        document.getElementById('openRealSizeBtn').addEventListener('click', () => {
+          const sw = window.screen.width || 1280;
+          if (!localStorage.getItem(STORAGE_KEY)) {
+            state.deviceType = sw < 768 ? 'mobile' : 'monitor';
+            state.screenDiag = sw < 768 ? 6.2 : 24.0;
+          }
+          document.getElementById('screenDiagInput').value = state.screenDiag;
+          document.getElementById('fabricTcInput').value = state.fabricTc;
+          document.getElementById('stitchMmInput').value = (25.4 / state.fabricTc).toFixed(2);
+          populateDevicePresets();
+          updateRealSizePreview();
+          realModal.classList.add('open');
+        });
+        document.getElementById('closeRealSizeBtn').addEventListener('click', () => {
+          realModal.classList.remove('open');
+        });
+        document.getElementById('deviceTypeMobileBtn').addEventListener('click', () => {
+          state.deviceType = 'mobile';
+          state.screenDiag = 6.2;
+          document.getElementById('screenDiagInput').value = 6.2;
+          populateDevicePresets();
+          updateRealSizePreview();
+        });
+        document.getElementById('deviceTypeMonitorBtn').addEventListener('click', () => {
+          state.deviceType = 'monitor';
+          state.screenDiag = 24.0;
+          document.getElementById('screenDiagInput').value = 24.0;
+          populateDevicePresets();
+          updateRealSizePreview();
+        });
+        document.getElementById('devicePresetSelect').addEventListener('change', (e) => {
+          state.screenDiag = Number(e.target.value);
+          document.getElementById('screenDiagInput').value = state.screenDiag;
+          updateRealSizePreview();
+        });
+        document.getElementById('screenDiagInput').addEventListener('input', updateRealSizePreview);
+
+        document.querySelectorAll('.tc-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.fabricTc = Number(btn.dataset.tc);
+            document.getElementById('fabricTcInput').value = state.fabricTc;
+            document.getElementById('stitchMmInput').value = (25.4 / state.fabricTc).toFixed(2);
+            document.querySelectorAll('.tc-btn').forEach(b => b.classList.toggle('active', b === btn));
+            updateRealSizePreview();
+          });
+        });
+        document.getElementById('fabricTcInput').addEventListener('input', (e) => {
+          const tc = Math.max(4, Number(e.target.value) || 14);
+          state.fabricTc = tc;
+          document.getElementById('stitchMmInput').value = (25.4 / tc).toFixed(2);
+          updateRealSizePreview();
+        });
+        document.getElementById('stitchMmInput').addEventListener('input', (e) => {
+          const mm = Math.max(0.8, Number(e.target.value) || 1.81);
+          state.fabricTc = Math.round((25.4 / mm) * 10) / 10;
+          document.getElementById('fabricTcInput').value = state.fabricTc;
+          updateRealSizePreview();
+        });
+
+        const dataModal = document.getElementById('dataModal');
+        document.getElementById('openDataModalBtn').addEventListener('click', () => {
+          document.getElementById('jsonTextarea').value = JSON.stringify(serializeProject(), null, 2);
+          dataModal.classList.add('open');
+        });
+        document.getElementById('closeDataModalBtn').addEventListener('click', () => {
+          dataModal.classList.remove('open');
+        });
+        document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(serializeProject(), null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'stitchcraft-project.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        document.getElementById('copyJsonBtn').addEventListener('click', () => {
+          const ta = document.getElementById('jsonTextarea');
+          ta.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(ta.value);
+            } else {
+              document.execCommand('copy');
+            }
+            showToast('Copied JSON!');
+          } catch (err) {
+            document.execCommand('copy');
+            showToast('Copied JSON!');
+          }
+        });
+        document.getElementById('uploadJsonBtn').addEventListener('click', () => {
+          document.getElementById('jsonFileInput').click();
+        });
+        document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById('jsonTextarea').value = reader.result;
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        document.getElementById('reloadJsonBtn').addEventListener('click', () => {
+          try {
+            const parsed = JSON.parse(document.getElementById('jsonTextarea').value);
+            if (loadProjectObject(parsed)) {
+              dataModal.classList.remove('open');
+              markSavedSoon();
+              showToast('Reloaded from JSON!');
+            } else {
+              showToast('Invalid project JSON');
+            }
+          } catch (err) {
+            showToast('Could not parse JSON');
+          }
+        });
+
+        let restored = false;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            restored = loadProjectObject(JSON.parse(raw));
+          }
+        } catch (err) {
+          restored = false;
+        }
+
+        if (!restored) {
+          loadCozyTemplate('heart');
+        }
+        updateUndoButtons();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
